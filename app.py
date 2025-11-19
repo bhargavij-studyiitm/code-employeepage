@@ -2,7 +2,7 @@ import requests
 import csv
 from flask import Flask, render_template
 
-
+from datetime import datetime
 
 
 
@@ -10,6 +10,7 @@ from flask import Flask, render_template
 GOOGLE_SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRWxYCp46X3bjAXYFrB0P7By8P8A4kDUkCSpkb09LnSr-NpeVBhbAE3ETgHvkpfszG_U8U9mApXZwmc/pub?gid=1235795060&single=true&output=csv'
 
 app = Flask(__name__)
+
 
 
 
@@ -94,6 +95,21 @@ def get_employee_data():
                         .replace("â€�", "”")
                     )
 
+
+
+
+
+
+
+
+                # Existing processing...
+            years = int(row.get('yearsAtCODE', 0) or 0)
+
+                # Assign badge if 1–10 years
+            if years >= 0 :
+                row['badgeURL'] = f"/static/images/badges/badge{years}.jpg"
+            else:
+                row['badgeURL'] = None  # no badge
             # ✅ --- Handle employee photo ---
             if 'photoURL' in row and row['photoURL']:
                 file_id = None
@@ -111,6 +127,8 @@ def get_employee_data():
                     row['directPhotoURL'] = '/static/images/default-avatar.png'
             else:
                 row['directPhotoURL'] = '/static/images/default-avatar.png'
+
+
 
             # ✅ --- Use dropdown values directly ---
             row['program'] = row.get('Program names', '').strip()
@@ -130,13 +148,39 @@ def get_employee_data():
 
     return employee_list
 
-
 @app.route('/')
 def home():
+    # 1. Fetch Data
     employees_unsorted = get_employee_data()
+    
+    # 2. Sort Data
     employees = sorted(employees_unsorted, key=lambda emp: emp.get('fullName', ''))
 
-    return render_template('index.html', employees=employees)
+    # 3. Anniversary Logic
+    celebrants = []
+    today = datetime.now()
+
+    for emp in employees:
+        doj_str = emp.get('joinDate') 
+        
+        if doj_str: 
+            try:
+                # Ensure format matches your sheet (e.g., 25-09-2022)
+                doj_date = datetime.strptime(doj_str, '%m/%d/%Y')
+                
+                # Check Day/Month match
+                if doj_date.day == today.day and doj_date.month == today.month:
+                    
+                    years_completed = today.year - doj_date.year
+                    
+                    if years_completed > 0:
+                        emp['new_years_count'] = years_completed
+                        celebrants.append(emp)
+                        
+            except ValueError:
+                continue 
+
+    return render_template('index.html', employees=employees, celebrants=celebrants)
 
 if __name__ == '__main__':
     app.run(debug=True)

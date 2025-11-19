@@ -35,7 +35,7 @@
     </div>
 
     <div class="about-text">
-      <h2>ABOUT CODE</h2>
+      <h2>ABOUT CODE &#128395 </h2>
       <p>
         The Centre for Outreach and Digital Education (CODE) was established in 2022 to integrate and coordinate the various outreach and digital education initiatives of IIT Madras. Since its inception, CODE has taken over the various activities that were coordinated by the Centre for Continuing Education, which was established in 1986. CODE coordinates IIT Madras’s non-campus BS and web-enabled MTech programs, connects with schools nationwide through the IITM School Connect initiative, and drives executive education and certification efforts such as NPTEL, GIAN, and NPTEL+.
         CODE stands at the forefront of IIT Madras’s vision to democratize education, nurturing a global community of learners driven by curiosity, innovation, and purpose.
@@ -423,7 +423,7 @@
           <h3>Thejesh GN</h3>
           <p style="color: black;">Workflow Team</p>
           <p>IIT Madras</p>
-          <a href="#" class="view-profile" data-employee="jayakrishnan">
+          <a href="#" class="view-profile" data-employee="thejesh">
             <img src="{{ url_for('static', filename='images/profile.svg') }}" alt="Profile Icon" class="profile-icon">
             View Profile
           </a>
@@ -434,7 +434,17 @@
           <h3>Rishav Thakker</h3>
           <p style="color: black;">SEEK Portal</p>
           <p>IIT Madras</p>
-          <a href="#" class="view-profile" data-employee="jayakrishnan">
+          <a href="#" class="view-profile" data-employee="rishav">
+            <img src="{{ url_for('static', filename='images/profile.svg') }}" alt="Profile Icon" class="profile-icon">
+            View Profile
+          </a>
+        </div>
+        <div class="employee-card">
+          <img src="{{ url_for('static', filename='images/sasidharan.jpg') }}" alt="Jane Smith">
+          <h3>Sasidharan Velu</h3>
+          <p style="color: black;">SEEK Portal</p>
+          <p>IIT Madras</p>
+          <a href="#" class="view-profile" data-employee="sasidharan">
             <img src="{{ url_for('static', filename='images/profile.svg') }}" alt="Profile Icon" class="profile-icon">
             View Profile
           </a>
@@ -442,10 +452,10 @@
 
         <div class="employee-card">
           <img src="{{ url_for('static', filename='images/karuppasamy.jpeg') }}" alt="Jane Smith">
-          <h3>Karuppasamy</h3>
+          <h3>Karuppasamy V</h3>
           <p style="color: black;">CODE Tech Head</p>
           <p>IIT Madras</p>
-          <a href="#" class="view-profile" data-employee="jayakrishnan">
+          <a href="#" class="view-profile" data-employee="karuppasamy">
             <img src="{{ url_for('static', filename='images/profile.svg') }}" alt="Profile Icon" class="profile-icon">
             View Profile
           </a>
@@ -454,10 +464,10 @@
 
         <div class="employee-card">
           <img src="{{ url_for('static', filename='images/jayabala.jpg') }}" alt="Jane Smith">
-          <h3>Jayabala</h3>
+          <h3>Jayabala Subramaniam</h3>
           <p style="color: black;">CSR</p>
           <p>IIT Madras</p>
-          <a href="#" class="view-profile" data-employee="arun">
+          <a href="#" class="view-profile" data-employee="jayabala">
             <img src="{{ url_for('static', filename='images/profile.svg') }}" alt="Profile Icon" class="profile-icon">
             View Profile
           </a>
@@ -522,10 +532,10 @@
 
         <div class="employee-card">
           <img src="{{ url_for('static', filename='images/rajalakshmi.jpg') }}" alt="Jane Smith">
-          <h3>Rajalakshmi</h3>
+          <h3>Rajalekshmy S. Balasubramanian</h3>
           <p style="color: black;">Accounts Manager</p>
           <p>IIT Madras</p>
-          <a href="#" class="view-profile" data-employee="jayakrishnan">
+          <a href="#" class="view-profile" data-employee="rajalekshmy">
             <img src="{{ url_for('static', filename='images/profile.svg') }}" alt="Profile Icon" class="profile-icon">
             View Profile
           </a>
@@ -709,13 +719,13 @@
     <div id="stats-panel" class="stats-panel">
 
       <div class="stats-placeholder">
-        <h3>Program Statistics</h3>
-        <p>Click a program in the chart above to see its details.</p>
+        <h3>Program Statistics &#128202</h3>
+        <p>Click a program card in the organization chart above to see program statistics! &#128070 </p>
       </div>
 
       <div class="stats-card" data-program="bs">
         <button class="stats-close-btn">&times;</button>
-        <h3>BS Degree Program</h3>
+        <h3>BS Degree Program &#128202</h3>
           <div class="stats-horizontal">
             <div class="stat-box">
               <h4>Students</h4>
@@ -740,7 +750,7 @@
 
       <div class="stats-card" data-program="nptel">
         <button class="stats-close-btn">&times;</button>
-        <h3>NPTEL Program</h3>
+        <h3>NPTEL Program &#128202</h3>
           <div class="stats-horizontal">
             <div class="stat-box">
               <h4>Students</h4>
@@ -766,7 +776,7 @@
 
       <div class="stats-card" data-program="wmt">
         <button class="stats-close-btn">&times;</button>
-        <h3>Web-Enabled PG Programs</h3>
+        <h3>Web-Enabled PG Programs &#128202</h3>
           <div class="stats-horizontal">
             <div class="stat-box">
               <h4>Students</h4>
@@ -791,7 +801,7 @@
 
       <div class="stats-card" data-program="other">
         <button class="stats-close-btn">&times;</button>
-        <h3>Other CODE Programs</h3>
+        <h3>Other CODE Programs &#128202</h3>
           <div class="stats-horizontal">
             <div class="stat-box">
               <h4>Students</h4>
@@ -865,7 +875,19 @@
 
       <div class="profile-detail-right-panel">
         <div class="profile-detail-right-header">
-          <h2 id="profileModalName" class="profile-detail-right-name"></h2>
+          <div class="profile-modal-name-wrapper">
+              <h2 id="profileModalName" class="profile-detail-right-name"></h2>
+
+              <!-- ⭐ BADGE IMAGE HERE, hidden by default ⭐ -->
+              <img id="profileModalBadge" 
+                  class="profile-modal-badge" 
+                  src="" 
+                  alt="Experience Badge" 
+                  style="display:none;">
+          </div>
+
+          
+
           <p id="profileModalRole" class="profile-detail-right-title"></p>
           <img src="{{ url_for('static', filename='images/stars-notes-icon.svg') }}" alt="Stars and Notes icon" class="profile-detail-stars-notes-icon">
         </div>
@@ -885,17 +907,26 @@
 
 
 
-
 <section id="codeteam" class="section-title">
-  <h2>
-    <span class="code-highlight">CODE</span>
-    <span class="team-normal">TEAM</span>
-  </h2>
+  <div class="code-team-header">
+      <h2>
+        <span class="code-highlight">CODE</span>
+        <span class="team-normal">TEAM</span>
+      </h2>
+  </div>
 </section>
 
 
 <section class="current-team-display">
-  <h2 id="team-name-heading">All Employees</h2>
+  <div class="team-display-header">
+    <h2 id="team-name-heading">All Employees</h2>
+
+    <!-- ⭐ SEARCH BAR MOVED HERE ⭐ -->
+    <input type="text"
+           id="employeeSearch"
+           class="employee-searchbar"
+           placeholder="Search by name or designation..">
+  </div>
 </section>
 
 
@@ -964,29 +995,48 @@
     <div class="employee-profile-card" data-team="{{ emp.normalized_teamname }}">
       <div class="card-top-section">
         <div class="profile-image-wrapper">
+          <!-- Badge (show only if emp.yearsAtCODE exists) -->
+          <!-- Profile photo -->
           <img src="{{ emp.directPhotoURL }}" alt="{{ emp.fullName }}" class="profile-image">
         </div>
+
         <div class="profile-info">
           <h2 class="employee-name">{{ emp.fullName }}</h2>
+          {% if emp.badgeURL %}
+            {% set badge_num = emp.years %}
+            <img 
+              src={{ emp.badgeURL }}
+              class="experience-badge">
+          {% endif %}
+
           <p class="employee-title">{{ emp.designation }}, {{ emp.normalized_teamname }}</p>
           <div class="info-divider"></div>
-          
+
           <a href="#" class="view-profile-link"
-             data-name="{{ emp.fullName }}"
-             data-role="{{ emp.designation }}"
-             data-roledesc="{{ emp.interests }}"
-             data-desc="{{ emp.bio }}"
-             data-photo="{{ emp.directPhotoURL }}">
+            data-name="{{ emp.fullName }}"
+            data-role="{{ emp.designation }}"
+            data-roledesc="{{ emp.interests }}"
+            data-desc="{{ emp.bio }}"
+            data-photo="{{ emp.directPhotoURL }}"
+            data-badge="{{ emp.badgeURL }}">
             <img src="{{ url_for('static', filename='images/profile.svg') }}" alt="Profile Icon" class="link-icon">
             <span>View profile</span>
           </a>
         </div>
       </div>
       <div class="card-bottom-section">
-        <div class="contact-item">
-        </div>
-        <div class="contact-item">
-        </div>
+
+
+        {% if emp.email %}
+          <a href="mailto:{{ emp.email }}" class="email-icon">
+            <img src="{{ url_for('static', filename='images/email.png') }}" alt="Email">
+          </a>
+        {% endif %}
+        {% if emp.linkedin %}
+          <a href="{{ emp.linkedin }}" target="_blank" class="linkedin-icon">
+            <img src="{{ url_for('static', filename='images/linkedinn.png') }}" alt="LinkedIn Profile">
+          </a>
+        {% endif %}
       </div>
     </div>
     {% endfor %}
@@ -1247,14 +1297,14 @@
       name: "Sripriya",
       role: "Senior Manager – Accounts",
       desc: "Sripriya is a finance professional with over 15 years of experience in accounting and financial management, currently serving as Senior Manager – Accounts for CODE and BS Programs at IIT Madras. She manages financial operations for over 200 programs annually, overseeing budgeting, auditing, MIS reporting, and revenue tracking. Her leadership in streamlining workflows has improved efficiency, accuracy, and compliance across multiple projects including Data Science, Electronic Systems, and Continuing Education. With a vision to advance into a CFO role, Sripriya continues to drive financial strategy and digital transformation, ensuring strong fiscal governance across CODE operations.",
-      image: "{{ url_for('static', filename='images/sripriya.jpg') }}"
+      image: "{{ url_for('static', filename='images/sripriya.jpeg') }}"
     },
 
     "sangeetha": {
       name: "Azhagu Sangeetha P K",
       role: "Accounts Head",
       desc: "Azhagu Sangeetha P K serves as the Accounts Head at CODE, IIT Madras, bringing over 18 years of experience in financial operations, budgeting, and compliance. She manages high-value projects exceeding ₹200 crores, ensuring audit readiness and financial discipline across initiatives. Leading a 10-member team, she oversees fund flow, vendor management, and process automation to enhance efficiency. A Six Sigma AI Yellow Belt certified professional, she has successfully streamlined CSR fund allocation and financial closure processes. Her focus lies in driving digital transformation and innovation within finance, ensuring transparency and accountability in all CODE operations.",
-      image: "{{ url_for('static', filename='images/sangeetha.jpg') }}"
+      image: "{{ url_for('static', filename='images/employee.png') }}"
     },
 
     "anitha": {
@@ -1276,7 +1326,58 @@
       role: "Head, Education and Technology (NPTEL)",
       desc: "Dr. Jayakrishnan serves as the Head of Education and Technology at NPTEL, IIT Madras. His work focuses on integrating research-driven insights into large-scale online education, enhancing the pedagogical effectiveness of NPTEL courses. With a background in ICT for Development of Education (ICT4DE), he has led major faculty development workshops using digital platforms like A-VIEW and MOODLE. His experience spans software engineering, quality control, and educational technology research at IIT Bombay’s CTARA. At NPTEL, he plays a key role in scaling technology-enabled learning solutions and ensuring quality enhancement as the program continues to expand across India’s higher education ecosystem.",
       image: "{{ url_for('static', filename='images/jayakrishnan.jpg') }}"
+    },
+
+
+    "rajalekshmy": {
+      name: "Rajalekshmy S. Balasubramanian",
+      role: "Accounts Team (BS, NPTEL & CODE)",
+      desc: "Rajalekshmy S. Balasubramanian is a Chartered Accountant with 15 years of experience in accounts, audit, taxation, PFMS, and financial software development. She previously led the GST team at IIT Madras (IC&SR) and contributed to the Tula taxation software development from 2015 to 2021. She also headed Finance & Accounts at the M.S. Swaminathan Research Foundation between 2021 and 2024. At CODE, she oversees the financial operations of Conference, CEP, and UOP projects while driving automation initiatives with the tech team. Her areas of interest include strengthening end-to-end financial processes, software transitions, and exploring applications of AI in finance.",
+      image: "{{ url_for('static', filename='images/rajalekshmy.jpg') }}"
+    },
+
+    "jayabala": {
+      name: "Jayabala Subramaniam",
+      role: "CSR & Industry Relations In-charge",
+      desc: "Jayabala Subramaniam holds an MBA and has over 14 years of experience in operations across banking, startup incubation, and academic ecosystems. At CODE, IIT Madras, she manages industry relations and CSR initiatives for both NPTEL and the BS Degree Programs. Her role focuses on strengthening partnerships with corporate and social sector organizations to support learner development, employability, and outreach. She is experienced in stakeholder engagement, program coordination, and building long-term collaborative networks that enhance the impact of IITM’s digital education initiatives.",
+      image: "{{ url_for('static', filename='images/jayabala.jpg') }}"
+    },
+
+    "karuppasamy": {
+      name: "Karuppasamy V",
+      role: "Tech Team Lead",
+      desc: "Karuppasamy V is a Tech Team Lead at CODE, IIT Madras, with expertise in Python, PHP, backend development, database systems, and API integrations. With 11 years of experience in building scalable and secure web applications, he leads key initiatives in cloud integrations, data automation, system optimization, and application development. He is known for designing reliable, high-performance systems that support large-scale academic operations. His work focuses on innovation, workflow efficiency, and ensuring seamless technical performance across distributed environments.",
+      image: "{{ url_for('static', filename='images/karuppasamy.jpeg') }}"
+    },
+
+    "thejesh": {
+      name: "Thejesh GN",
+      role: "Workflow Team Lead",
+      desc: "Thejesh GN is an independent technologist and systems architect who leads the Workflow Team at CODE, IIT Madras. With extensive experience in technology, data systems, open-source development, and large-scale architecture design, he brings a strong engineering perspective to workflow automation and platform reliability. He is also the co-founder and Chair of DataMeet, a notable open data community in India. Professionally, he serves as CTO at Peppo and has over two decades of experience in technology, data platforms, and community-driven innovation. At CODE, he focuses on building robust workflows, improving platform efficiency, and enabling scalable academic systems.",
+      image: "{{ url_for('static', filename='images/thejesh.jpg') }}"
+    },
+
+    "sasidharan": {
+      name: "Sasidharan",
+      role: "POD Ops / Operations Team",
+      desc: "Sasidharan is part of the POD Operations team at CODE, IIT Madras. (Please provide details if you want a full refined profile similar to others.)",
+      image: "{{ url_for('static', filename='images/sasidharan.jpg') }}"
+    },
+
+    "rishav": {
+      name: "Rishav",
+      role: "POD Operations / Technical Support",
+      desc: "Rishav contributes to POD Operations at CODE, IIT Madras, supporting technical workflows and operational processes across multiple programs. (Please share more info if you want a detailed description.)",
+      image: "{{ url_for('static', filename='images/rishav.jpg') }}"
     }
+
+
+
+
+
+
+
+
 
 
 
@@ -1369,6 +1470,17 @@ document.addEventListener("DOMContentLoaded", function () {
             document.getElementById("profileModalRole").innerText = data.role;
             document.getElementById("profileModalLeftRoleDesc").innerText = data.roledesc;
             document.getElementById("profileModalDesc").innerText = data.desc;
+
+            // --- BADGE HANDLING ---
+            const badgeImg = document.getElementById("profileModalBadge");
+
+            if (data.badge && data.badge.trim() !== "") {
+                badgeImg.src = data.badge;
+                badgeImg.style.display = "block";
+            } else {
+                badgeImg.style.display = "none";
+            }
+
             profileModal.classList.add("open");
         }
 
@@ -1385,7 +1497,8 @@ document.addEventListener("DOMContentLoaded", function () {
                     role: this.dataset.role,
                     roledesc: this.dataset.roledesc,
                     desc: this.dataset.desc,
-                    photo: this.dataset.photo
+                    photo: this.dataset.photo,
+                    badge: this.dataset.badge
                 };
                 openProfileModal(employeeData);
             });
@@ -1649,6 +1762,33 @@ document.addEventListener("DOMContentLoaded", function () {
     
     // ... your other scripts ...
 });
+
+
+
+
+
+document.addEventListener("DOMContentLoaded", function () {
+    const searchInput = document.getElementById("employeeSearch");
+    const employeeCards = document.querySelectorAll(".employee-profile-card");
+
+    searchInput.addEventListener("input", function () {
+        const query = searchInput.value.toLowerCase().trim();
+
+        employeeCards.forEach(card => {
+            const name = card.querySelector(".employee-name")?.textContent.toLowerCase() || "";
+            const role = card.querySelector(".employee-title")?.textContent.toLowerCase() || "";
+
+            // Show card if name OR role matches query
+            if (name.includes(query) || role.includes(query)) {
+                card.style.display = "flex";   // show
+            } else {
+                card.style.display = "none";   // hide
+            }
+        });
+    });
+});
+
+
 
 
 document.addEventListener("DOMContentLoaded", function () {
