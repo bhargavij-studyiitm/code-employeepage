@@ -2,16 +2,27 @@
 {% block content %}
 
 
+{% if celebrants %}
+<div id="anniversary-banner" class="celebration-banner">
+    <span class="confetti-icon">🎉</span>
+    <span class="celebration-text">
+        Today , <strong>{{ celebrants[0]['fullName'] }}</strong>
+        is celebrating <strong>{{ celebrants[0]['new_years_count'] }} years</strong> at CODE!
+    </span>
+    <span class="cake-icon">🎂</span>
+</div>
+{% endif %}
+
 <section id="home" class="hero-banner">
   <div class="banner-carousel">
     <div class="slide active">
-      <img src="{{ url_for('static', filename='images/hero-banner.jpg') }}" alt="Banner 1">
+      <img src="{{ url_for('static', filename='images/hero-banner.jpg') }}" loading="eager" fetchpriority="high" alt="Banner 1">
     </div>
     <div class="slide">
-      <img src="{{ url_for('static', filename='images/hero-banner-2.jpg') }}" alt="Banner 2">
+      <img src="{{ url_for('static', filename='images/hero-banner-2.jpg') }}" fetchpriority="high" alt="Banner 2">
     </div>
     <div class="slide">
-      <img src="{{ url_for('static', filename='images/hero-banner-3.jpg') }}" alt="Banner 3">
+      <img src="{{ url_for('static', filename='images/hero-banner-3.jpg') }}" fetchpriority="high" alt="Banner 3">
     </div>
   </div>
 
@@ -31,7 +42,7 @@
     <div class="about-accent"></div>
 
     <div class="about-image">
-      <img src="{{ url_for('static', filename='images/teamwork.png') }}" alt="About CODE">
+      <img  src="{{ url_for('static', filename='images/teamwork.png') }}" loading="eager" fetchpriority="high" alt="About CODE">
     </div>
 
     <div class="about-text">
@@ -45,514 +56,241 @@
 </section>
 
 
-
-<section id="coordinator" class="section-title">
-
-  <h2><span class="highlight">LEADERSHIP</span> TEAM</h2>
-
+<!-- ===== SECTION TITLE: LEADERSHIP ===== -->
+<section id="coordinator" class="bg-[#f2f2f2] py-5 text-center mt-10">
+  <h2 class="inline-block bg-white px-6 py-3 text-2xl font-light text-gray-500 tracking-wide rounded-md uppercase">
+    <span class="text-[#7a1f1f] font-bold">LEADERSHIP</span> TEAM
+  </h2>
 </section>
 
-<section class="employees">
-  <div class="container">
-    <!-- Employee 1 -->
-    <div class="employee-card">
-      <img src="{{ url_for('static', filename='images/andrew.jpg') }}" alt="Andrew Thangaraj">
-      <h3>Prof. Andrew Thangaraj</h3>
-      <p style="color: black;">Chair , CODE</p>
-      <p>IIT Madras</p>
-      <!-- data-employee must match the key in employeeData below -->
-      <a href="#" class="view-profile" data-employee="andrew">
-        <img src="{{ url_for('static', filename='images/profile.svg') }}" alt="Profile Icon" class="profile-icon">
-        View Profile
-      </a>
-
-    </div>
-
-    <!-- Employee 2 -->
-    <div class="employee-card">
-      <img src="{{ url_for('static', filename='images/vignesh.jpg') }}" alt="Jane Smith">
-      <h3>Prof. Vignesh Muthuvijayan</h3>
-      <p style="color: black;">Associate Chair , CODE</p>
-      <p>IIT Madras</p>
-      <a href="#" class="view-profile" data-employee="vignesh">
-        <img src="{{ url_for('static', filename='images/profile.svg') }}" alt="Profile Icon" class="profile-icon">
+<!-- ===== LEADERSHIP CARDS ===== -->
+<section class="py-16 px-10 bg-[#f2f2f2] max-md:py-8 max-md:px-4">
+  <!-- Top 3 leaders -->
+  <div class="grid grid-cols-2 gap-8 max-w-[850px] mx-auto py-1 max-md:grid-cols-1 max-md:gap-5">
+    {% set leaders = [
+      {'key': 'andrew', 'img': 'andrew.jpg', 'name': 'Prof. Andrew Thangaraj', 'role': 'Chair , CODE', 'org': 'IIT Madras'},
+      {'key': 'vignesh', 'img': 'vignesh.jpg', 'name': 'Prof. Vignesh Muthuvijayan', 'role': 'Associate Chair , CODE', 'org': 'IIT Madras'}
+    ] %}
+    {% for l in leaders %}
+    <div class="bg-white rounded-2xl p-6 text-center border border-gray-200 shadow-md transition-all duration-400 hover:-translate-y-2 hover:shadow-xl max-md:max-w-[350px] max-md:mx-auto max-md:w-full">
+      <img src="{{ url_for('static', filename='images/' + l.img) }}" alt="{{ l.name }}"
+           class="w-[120px] h-[120px] object-cover rounded-full border-4 border-gray-100 shadow mx-auto mb-4">
+      <h3 class="text-lg font-semibold text-gray-800 mt-2">{{ l.name }}</h3>
+      <p class="text-sm text-black">{{ l.role }}</p>
+      <p class="text-sm text-gray-500">{{ l.org }}</p>
+      <a href="#" class="view-profile inline-flex items-center gap-1.5 mt-3 text-sm font-medium text-blue-600 no-underline hover:underline cursor-pointer" data-employee="{{ l.key }}">
+        <img src="{{ url_for('static', filename='images/profile.svg') }}" alt="Profile Icon" class="w-7 h-7 rounded-none object-contain inline-block">
         View Profile
       </a>
     </div>
-
-
-    <div class="employee-card grid-center-single">
-      <img src="{{ url_for('static', filename='images/bharathi.jpg') }}" alt="Jane Smith">
-      <h3>Bharathi</h3>
-      <p style="color: black;">Chief Operating Officer, CODE</p>
-      <p>IIT Madras</p>
-      <a href="#" class="view-profile" data-employee="bharathi">
-        <img src="{{ url_for('static', filename='images/profile.svg') }}" alt="Profile Icon" class="profile-icon">
-        View Profile
-      </a>
-    </div>
-
-    <!-- Add more employee cards: set data-employee="your_key" -->
-  </div>
-
-
-
-  <section class="leadership-accordion">
-
-
-
-  <div class="accordion-item">
-    <button class="accordion-header">
-      BS Degree Coordinators
-      <span class="accordion-icon">+</span>
-    </button>
-    <div class="accordion-content">
-      <div class="container bs-coordinators-grid">
-        <div class="employee-card">
-          <img src="{{ url_for('static', filename='images/andrew.jpg') }}" alt="Andrew Thangaraj">
-          <h3>Prof. Andrew Thangaraj</h3>
-          <p style="color: black;">Coordinator, BS Data Science </p> <p>IIT Madras</p>
-          <a href="#" class="view-profile" data-employee="andrew">
-            <img src="{{ url_for('static', filename='images/profile.svg') }}" alt="Profile Icon" class="profile-icon"> View Profile
-          </a>
-        </div>
-         <div class="employee-card">
-          <img src="{{ url_for('static', filename='images/vignesh.jpg') }}" alt="Jane Smith">
-          <h3>Prof. Vignesh Muthuvijayan</h3>
-          <p style="color: black;">Coordinator, BS Data Science </p>
-          <p>IIT Madras</p>
-          <a href="#" class="view-profile" data-employee="vignesh">
-            <img src="{{ url_for('static', filename='images/profile.svg') }}" alt="Profile Icon" class="profile-icon">
-            View Profile
-          </a>
-        </div>
-        <div class="employee-card">
-          <img src="{{ url_for('static', filename='images/sankaran.jpg') }}" alt="Jane Smith">
-          <h3>Prof. Sankaran Aniruddhan</h3>
-          <p style="color: black;">Coordinator, BS Electronic Systems</p>
-          <p>IIT Madras</p>
-          <a href="#" class="view-profile" data-employee="sankaran">
-            <img src="{{ url_for('static', filename='images/profile.svg') }}" alt="Profile Icon" class="profile-icon">
-            View Profile
-          </a>
-        </div>
-
-        <div class="employee-card">
-          <img src="{{ url_for('static', filename='images/boby.jpg') }}" alt="Jane Smith">
-          <h3>Prof. Boby George</h3>
-          <p style="color: black;">Coordinator, BS Electronic Systems</p>
-          <p>IIT Madras</p>
-          <a href="#" class="view-profile" data-employee="boby">
-            <img src="{{ url_for('static', filename='images/profile.svg') }}" alt="Profile Icon" class="profile-icon">
-            View Profile
-          </a>
-        </div>
-
-        <div class="employee-card">
-          <img src="{{ url_for('static', filename='images/balaji.png') }}" alt="Jane Smith">
-          <h3>Prof. Balaji Srinivasan</h3>
-          <p style="color: black;">Advisor , Internships and Placements (IIC)</p>
-          <p>IIT Madras</p>
-          <a href="#" class="view-profile" data-employee="balaji">
-            <img src="{{ url_for('static', filename='images/profile.svg') }}" alt="Profile Icon" class="profile-icon">
-            View Profile
-          </a>
-        </div>        
+    {% endfor %}
+    <!-- Bharathi centered -->
+    <div class="col-span-2 flex justify-center max-md:col-span-1">
+      <div class="bg-white rounded-2xl p-6 text-center border border-gray-200 shadow-md transition-all duration-400 hover:-translate-y-2 hover:shadow-xl w-[calc(50%-16px)] max-md:w-full max-md:max-w-[350px]">
+        <img src="{{ url_for('static', filename='images/bharathi.jpg') }}" alt="Bharathi"
+             class="w-[120px] h-[120px] object-cover rounded-full border-4 border-gray-100 shadow mx-auto mb-4">
+        <h3 class="text-lg font-semibold text-gray-800 mt-2">Bharathi</h3>
+        <p class="text-sm text-black">Chief Operating Officer, CODE</p>
+        <p class="text-sm text-gray-500">IIT Madras</p>
+        <a href="#" class="view-profile inline-flex items-center gap-1.5 mt-3 text-sm font-medium text-blue-600 no-underline hover:underline cursor-pointer" data-employee="bharathi">
+          <img src="{{ url_for('static', filename='images/profile.svg') }}" alt="Profile Icon" class="w-7 h-7 rounded-none object-contain inline-block">
+          View Profile
+        </a>
       </div>
     </div>
   </div>
 
+  <!-- ===== LEADERSHIP ACCORDION ===== -->
+  <div class="max-w-[1000px] mx-auto mt-10">
 
-  <div class="accordion-item">
-    <button class="accordion-header">
-      NPTEL Coordinators
-      <span class="accordion-icon">+</span>
-    </button>
-    <div class="accordion-content">
-      <div class="container nptel-coordinators-grid">
-
-        <div class="employee-card">
-          <img src="{{ url_for('static', filename='images/prathap.jpg') }}" alt="Jane Smith">
-          <h3>Prof. Prathap Haridoss</h3>
-          <p style="color: black;">Vice Chair, NPTEL</p>
-          <p>IIT Madras</p>
-          <a href="#" class="view-profile" data-employee="prathap">
-            <img src="{{ url_for('static', filename='images/profile.svg') }}" alt="Profile Icon" class="profile-icon">
-            View Profile
-          </a>
+    <!-- BS Degree Coordinators -->
+    <div class="accordion-item border border-gray-200 mb-2.5 rounded-lg overflow-hidden">
+      <button class="accordion-header w-full bg-gray-100 text-gray-800 px-6 py-5 text-left text-lg font-medium flex justify-between items-center cursor-pointer border-none hover:bg-[#7a1f1f] hover:text-gray-200 transition-colors duration-300">
+        BS Degree Coordinators <span class="accordion-icon text-2xl font-bold transition-transform duration-300">+</span>
+      </button>
+      <div class="accordion-content max-h-0 overflow-hidden transition-all duration-300 bg-white px-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 py-6 max-w-[800px] mx-auto justify-items-center">
+          {% set bs_coords = [
+            {'key':'andrew','img':'andrew.jpg','name':'Prof. Andrew Thangaraj','role':'Coordinator, BS Data Science','org':'IIT Madras'},
+            {'key':'vignesh','img':'vignesh.jpg','name':'Prof. Vignesh Muthuvijayan','role':'Coordinator, BS Data Science','org':'IIT Madras'},
+            {'key':'sankaran','img':'sankaran.jpg','name':'Prof. Sankaran Aniruddhan','role':'Coordinator, BS Electronic Systems','org':'IIT Madras'},
+            {'key':'boby','img':'boby.jpg','name':'Prof. Boby George','role':'Coordinator, BS Electronic Systems','org':'IIT Madras'}
+          ] %}
+          {% for c in bs_coords %}
+          <div class="bg-white rounded-2xl p-6 text-center border border-gray-200 shadow-md transition-all hover:-translate-y-2 hover:shadow-xl w-full max-w-[280px]">
+            <img src="{{ url_for('static', filename='images/' + c.img) }}" alt="{{ c.name }}" class="w-[100px] h-[100px] object-cover rounded-full border-4 border-gray-100 shadow mx-auto mb-3">
+            <h3 class="text-base font-semibold text-gray-800">{{ c.name }}</h3>
+            <p class="text-sm text-black">{{ c.role }}</p>
+            <p class="text-sm text-gray-500">{{ c.org }}</p>
+            <a href="#" class="view-profile inline-flex items-center gap-1.5 mt-2 text-sm font-medium text-blue-600 no-underline hover:underline" data-employee="{{ c.key }}">
+              <img src="{{ url_for('static', filename='images/profile.svg') }}" alt="" class="w-7 h-7 rounded-none object-contain"> View Profile
+            </a>
+          </div>
+          {% endfor %}
+          <!-- Balaji centered -->
+          <div class="col-span-1 sm:col-span-2 flex justify-center">
+            <div class="bg-white rounded-2xl p-6 text-center border border-gray-200 shadow-md transition-all hover:-translate-y-2 hover:shadow-xl w-full max-w-[280px]">
+              <img src="{{ url_for('static', filename='images/balaji.png') }}" alt="Prof. Balaji" class="w-[100px] h-[100px] object-cover rounded-full border-4 border-gray-100 shadow mx-auto mb-3">
+              <h3 class="text-base font-semibold text-gray-800">Prof. Balaji Srinivasan</h3>
+              <p class="text-sm text-black">Advisor , Internships and Placements (IIC)</p>
+              <p class="text-sm text-gray-500">IIT Madras</p>
+              <a href="#" class="view-profile inline-flex items-center gap-1.5 mt-2 text-sm font-medium text-blue-600 no-underline hover:underline" data-employee="balaji">
+                <img src="{{ url_for('static', filename='images/profile.svg') }}" alt="" class="w-7 h-7 rounded-none object-contain"> View Profile
+              </a>
+            </div>
+          </div>
         </div>
-
-
-        <div class="employee-card">
-          <img src="{{ url_for('static', filename='images/andrew.jpg') }}" alt="Andrew Thangaraj">
-          <h3>Prof. Andrew Thangaraj</h3>
-          <p style="color: black;">Coordinator, NPTEL</p>
-          <p>IIT Madras</p>
-          <!-- data-employee must match the key in employeeData below -->
-          <a href="#" class="view-profile" data-employee="andrew">
-            <img src="{{ url_for('static', filename='images/profile.svg') }}" alt="Profile Icon" class="profile-icon">
-            View Profile
-          </a>
-
-        </div>
-
-        <!-- Employee 2 -->
-        <div class="employee-card">
-          <img src="{{ url_for('static', filename='images/vignesh.jpg') }}" alt="Jane Smith">
-          <h3>Prof. Vignesh Muthuvijayan</h3>
-          <p style="color: black;">Coordinator, NPTEL</p>
-          <p>IIT Madras</p>
-          <a href="#" class="view-profile" data-employee="vignesh">
-            <img src="{{ url_for('static', filename='images/profile.svg') }}" alt="Profile Icon" class="profile-icon">
-            View Profile
-          </a>
-        </div>
-
-
-        <div class="employee-card">
-          <img src="{{ url_for('static', filename='images/ramkrishna.jpg') }}" alt="Jane Smith">
-          <h3>Prof. Ramkrishna Pasumarthy</h3>
-          <p style="color: black;">Coordinator, NPTEL</p>
-          <p>IIT Madras</p>
-          <a href="#" class="view-profile" data-employee="ramkrishna">
-            <img src="{{ url_for('static', filename='images/profile.svg') }}" alt="Profile Icon" class="profile-icon">
-            View Profile
-          </a>
-        </div>
-
-        <div class="employee-card">
-          <img src="{{ url_for('static', filename='images/janakiraman.jpg') }}" alt="Jane Smith">
-          <h3>Prof. Janakiraman Viraraghavan</h3>
-          <p style="color: black;">Coordinator, NPTEL</p>
-          <p>IIT Madras</p>
-          <a href="#" class="view-profile" data-employee="janakiraman">
-            <img src="{{ url_for('static', filename='images/profile.svg') }}" alt="Profile Icon" class="profile-icon">
-            View Profile
-          </a>
-        </div> 
-        
-        
-        
-
       </div>
-
     </div>
-  </div>
 
-
-  <div class="accordion-item">
-    <button class="accordion-header">
-      Web-Enabled PG Programs' Coordinators
-      <span class="accordion-icon">+</span>
-    </button>
-    <div class="accordion-content">
-      <div class="container wmt-coordinators-grid">
-
-        <div class="employee-card">
-          <img src="{{ url_for('static', filename='images/sameen.jpg') }}" alt="Jane Smith">
-          <h3>Prof. A Sameen</h3>
-          <p style="color: black;">Coordinator, Web-enabled PG Program in Aerospace Engineering </p>
-          <p>IIT Madras</p>
-          <a href="#" class="view-profile" data-employee="sameen">
-            <img src="{{ url_for('static', filename='images/profile.svg') }}" alt="Profile Icon" class="profile-icon">
-            View Profile
-          </a>
-        </div>  
-
-        <div class="employee-card">
-          <img src="{{ url_for('static', filename='images/sridharakumar.jpg') }}" alt="Jane Smith">
-          <h3>Prof. Sridharakumar Narasimhan</h3>
-          <p style="color: black;">Coordinator, Web-enabled PG Programme in Artificial Intelligence & Industrial Artificial Intelligence</p>
-          <p>IIT Madras</p>
-          <a href="#" class="view-profile" data-employee="sridharakumar">
-            <img src="{{ url_for('static', filename='images/profile.svg') }}" alt="Profile Icon" class="profile-icon">
-            View Profile
-          </a>
-        </div>  
-        <div class="employee-card">
-          <img src="{{ url_for('static', filename='images/chester.jpg') }}" alt="Jane Smith">
-          <h3>Prof. Chester Rebeiro</h3>
-          <p style="color: black;">Coordinator, Web-enabled M.Tech Programme in Computer Science Engineering</p>
-          <p>IIT Madras</p>
-          <a href="#" class="view-profile" data-employee="chester">
-            <img src="{{ url_for('static', filename='images/profile.svg') }}" alt="Profile Icon" class="profile-icon">
-            View Profile
-          </a>
-        </div>  
-
-        <div class="employee-card">
-          <img src="{{ url_for('static', filename='images/krishnakannan.jpg') }}" alt="Jane Smith">
-          <h3>Prof. Krishna Kannan</h3>
-          <p style="color: black;">Coordinator, Web-enabled PG Programme in Mechanical Engineering</p>
-          <p>IIT Madras</p>
-          <a href="#" class="view-profile" data-employee="krishnakannan">
-            <img src="{{ url_for('static', filename='images/profile.svg') }}" alt="Profile Icon" class="profile-icon">
-            View Profile
-          </a>
-        </div>  
-
-        <div class="employee-card">
-          <img src="{{ url_for('static', filename='images/anand.jpg') }}" alt="Jane Smith">
-          <h3>Prof. Anand Krishnasamy</h3>
-          <p style="color: black;">Coordinator, Web-enabled PG Programme in Mechanical Engineering</p>
-          <p>IIT Madras</p>
-          <a href="#" class="view-profile" data-employee="anand">
-            <img src="{{ url_for('static', filename='images/profile.svg') }}" alt="Profile Icon" class="profile-icon">
-            View Profile
-          </a>
-        </div> 
-
-        <div class="employee-card">
-          <img src="{{ url_for('static', filename='images/janakiraman.jpg') }}" alt="Jane Smith">
-          <h3>Prof. Janakiraman V.</h3>
-          <p style="color: black;">Coordinator, Web-enabled PG Programme in Electrical Engineering</p>
-          <p>IIT Madras</p>
-          <a href="#" class="view-profile" data-employee="janakiramanv">
-            <img src="{{ url_for('static', filename='images/profile.svg') }}" alt="Profile Icon" class="profile-icon">
-            View Profile
-          </a>
-        </div>   
-        
-        <div class="employee-card">
-          <img src="{{ url_for('static', filename='images/shankarram.jpg') }}" alt="Jane Smith">
-          <h3>Prof. C.S. Shankarram</h3>
-          <p style="color: black;">Coordinator, Web-enabled PG Programme in E-Mobility</p>
-          <p>IIT Madras</p>
-          <a href="#" class="view-profile" data-employee="shankarram">
-            <img src="{{ url_for('static', filename='images/profile.svg') }}" alt="Profile Icon" class="profile-icon">
-            View Profile
-          </a>
-        </div> 
-
-        <div class="employee-card">
-          <img src="{{ url_for('static', filename='images/rajagopalan.jpg') }}" alt="Jane Smith">
-          <h3>Prof. Rajagopalan Srinivasan</h3>
-          <p style="color: black;">Coordinator, Web-enabled PG Programme in Process Safety</p>
-          <p>IIT Madras</p>
-          <a href="#" class="view-profile" data-employee="rajagopalan">
-            <img src="{{ url_for('static', filename='images/profile.svg') }}" alt="Profile Icon" class="profile-icon">
-            View Profile
-          </a>
-        </div> 
-
+    <!-- NPTEL Coordinators -->
+    <div class="accordion-item border border-gray-200 mb-2.5 rounded-lg overflow-hidden">
+      <button class="accordion-header w-full bg-gray-100 text-gray-800 px-6 py-5 text-left text-lg font-medium flex justify-between items-center cursor-pointer border-none hover:bg-[#7a1f1f] hover:text-gray-200 transition-colors duration-300">
+        NPTEL Coordinators <span class="accordion-icon text-2xl font-bold transition-transform duration-300">+</span>
+      </button>
+      <div class="accordion-content max-h-0 overflow-hidden transition-all duration-300 bg-white px-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 py-6 max-w-[800px] mx-auto justify-items-center">
+          {% set nptel_coords = [
+            {'key':'prathap','img':'prathap.jpg','name':'Prof. Prathap Haridoss','role':'Vice Chair, NPTEL','org':''},
+            {'key':'andrew','img':'andrew.jpg','name':'Prof. Andrew Thangaraj','role':'Coordinator, NPTEL','org':''},
+            {'key':'vignesh','img':'vignesh.jpg','name':'Prof. Vignesh Muthuvijayan','role':'Coordinator, NPTEL','org':''},
+            {'key':'ramkrishna','img':'ramkrishna.jpg','name':'Prof. Ramkrishna Pasumarthy','role':'Coordinator, NPTEL','org':''},
+            {'key':'janakiraman','img':'janakiraman.jpg','name':'Prof. Janakiraman Viraraghavan','role':'Coordinator, NPTEL','org':''}
+          ] %}
+          {% for c in nptel_coords %}
+          <div class="bg-white rounded-2xl p-6 text-center border border-gray-200 shadow-md transition-all hover:-translate-y-2 hover:shadow-xl w-full max-w-[280px]
+                      {% if loop.first %}sm:col-span-2{% endif %}">
+            <img src="{{ url_for('static', filename='images/' + c.img) }}" alt="{{ c.name }}" class="w-[100px] h-[100px] object-cover rounded-full border-4 border-gray-100 shadow mx-auto mb-3">
+            <h3 class="text-base font-semibold text-gray-800">{{ c.name }}</h3>
+            <p class="text-sm text-black">{{ c.role }}</p>
+            <a href="#" class="view-profile inline-flex items-center gap-1.5 mt-2 text-sm font-medium text-blue-600 no-underline hover:underline" data-employee="{{ c.key }}">
+              <img src="{{ url_for('static', filename='images/profile.svg') }}" alt="" class="w-7 h-7 rounded-none object-contain"> View Profile
+            </a>
+          </div>
+          {% endfor %}
         </div>
+      </div>
     </div>
-  </div>
-
-  <div class="accordion-item">
-    <button class="accordion-header">
-      CODE Program Leads
-      <span class="accordion-icon">+</span>
-    </button>
-    <div class="accordion-content">
-      <div class="container team-leads-grid">
-
-        <div class="employee-card first-lead">
-          <img src="{{ url_for('static', filename='images/bharathi.jpg') }}" alt="Bharathi">
-          <h3>Bharathi</h3>
-          <p style="color: black;">Chief Operating Officer, CODE</p>
-          <p>IIT Madras</p>
-          <a href="#" class="view-profile" data-employee="bharathi">
-            <img src="{{ url_for('static', filename='images/profile.svg') }}" alt="Profile Icon" class="profile-icon"> View Profile
-          </a>
-        </div>
-
-        <div class="employee-card">
-          <img src="{{ url_for('static', filename='images/ambica.jpg') }}" alt="Ambica">
-          <h3>Ambica Elango</h3>
-          <p style="color: black;">BS Degree</p>
-          <p>IIT Madras</p>
-          <a href="#" class="view-profile" data-employee="ambica">
-            <img src="{{ url_for('static', filename='images/profile.svg') }}" alt="Profile Icon" class="profile-icon"> View Profile
-          </a>
-        </div>
-        <div class="employee-card">
-          <img src="{{ url_for('static', filename='images/lakshmi.jpg') }}" alt="Lakshmi">
-          <h3>Lakshmi Priya</h3>
-          <p style="color: black;">NPTEL</p>
-          <p>IIT Madras</p>
-          <a href="#" class="view-profile" data-employee="lakshmi">
-            <img src="{{ url_for('static', filename='images/profile.svg') }}" alt="Profile Icon" class="profile-icon"> View Profile
-          </a>
-        </div>
-        <div class="employee-card">
-          <img src="{{ url_for('static', filename='images/kamala.jpg') }}" alt="Kamala">
-          <h3>Kamala Ramakrishnan</h3>
-          <p style="color: black;">CODE Programs</p>
-          <p>IIT Madras</p>
-          <a href="#" class="view-profile" data-employee="kamala">
-            <img src="{{ url_for('static', filename='images/profile.svg') }}" alt="Profile Icon" class="profile-icon"> View Profile
-          </a>
-        </div>
 
 
-        <div class="employee-card">
-          <img src="{{ url_for('static', filename='images/sivagami.jpg') }}" alt="Sivagami">
-          <h3>Sivagami V</h3>
-          <p style="color: black;">Web enabled PG Programs</p>
-          <p>IIT Madras</p>
-          <a href="#" class="view-profile" data-employee="sivagami">
-            <img src="{{ url_for('static', filename='images/profile.svg') }}" alt="Profile Icon" class="profile-icon"> View Profile
-          </a>
+    <!-- Web-Enabled PG Programs Coordinators -->
+    <div class="accordion-item border border-gray-200 mb-2.5 rounded-lg overflow-hidden">
+      <button class="accordion-header w-full bg-gray-100 text-gray-800 px-6 py-5 text-left text-lg font-medium flex justify-between items-center cursor-pointer border-none hover:bg-[#7a1f1f] hover:text-gray-200 transition-colors duration-300">
+        Web-Enabled PG Programs' Coordinators <span class="accordion-icon text-2xl font-bold transition-transform duration-300">+</span>
+      </button>
+      <div class="accordion-content max-h-0 overflow-hidden transition-all duration-300 bg-white px-5">
+        <!-- 6-col grid: each card spans 2 cols → 3 per row on desktop.
+             Cards 7 & 8 (last row) get col-start offsets to center them. -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-5 py-6 max-w-[1000px] mx-auto justify-items-center">
+          {% set wmt_coords = [
+            {'key':'sameen','img':'sameen.jpg','name':'Prof. A Sameen','role':'Coordinator, Web-enabled PG in Aerospace Engineering','org':'IIT Madras'},
+            {'key':'sridharakumar','img':'sridharakumar.jpg','name':'Prof. Sridharakumar Narasimhan','role':'Coordinator, Web-enabled PG in AI & Industrial AI','org':'IIT Madras'},
+            {'key':'chester','img':'chester.jpg','name':'Prof. Chester Rebeiro','role':'Coordinator, Web-enabled M.Tech in CSE','org':'IIT Madras'},
+            {'key':'krishnakannan','img':'krishnakannan.jpg','name':'Prof. Krishna Kannan','role':'Coordinator, Web-enabled PG in Mechanical Engineering','org':'IIT Madras'},
+            {'key':'anand','img':'anand.jpg','name':'Prof. Anand Krishnasamy','role':'Coordinator, Web-enabled PG in Mechanical Engineering','org':'IIT Madras'},
+            {'key':'janakiramanv','img':'janakiraman.jpg','name':'Prof. Janakiraman V.','role':'Coordinator, Web-enabled PG in Electrical Engineering','org':'IIT Madras'},
+            {'key':'shankarram','img':'shankarram.jpg','name':'Prof. C.S. Shankarram','role':'Coordinator, Web-enabled PG in E-Mobility','org':'IIT Madras'},
+            {'key':'rajagopalan','img':'rajagopalan.jpg','name':'Prof. Rajagopalan Srinivasan','role':'Coordinator, Web-enabled PG in Process Safety','org':'IIT Madras'}
+          ] %}
+          {% for c in wmt_coords %}
+          <div class="bg-white rounded-2xl p-5 text-center border border-gray-200 shadow-md transition-all hover:-translate-y-2 hover:shadow-xl w-full max-w-[260px]
+                      lg:col-span-2
+                      {% if loop.index == 7 %}lg:col-start-2{% endif %}
+                      {% if loop.index == 8 %}lg:col-start-4{% endif %}">
+            <img src="{{ url_for('static', filename='images/' + c.img) }}" alt="{{ c.name }}" class="w-[90px] h-[90px] object-cover rounded-full border-4 border-gray-100 shadow mx-auto mb-3">
+            <h3 class="text-sm font-semibold text-gray-800">{{ c.name }}</h3>
+            <p class="text-xs text-black mt-1">{{ c.role }}</p>
+            <p class="text-xs text-gray-500">{{ c.org }}</p>
+            <a href="#" class="view-profile inline-flex items-center gap-1.5 mt-2 text-sm font-medium text-blue-600 no-underline hover:underline" data-employee="{{ c.key }}">
+              <img src="{{ url_for('static', filename='images/profile.svg') }}" alt="" class="w-6 h-6 rounded-none object-contain"> View Profile
+            </a>
+          </div>
+          {% endfor %}
         </div>
-        </div>
+      </div>
     </div>
-  </div>
 
-  <div class="accordion-item">
-    <button class="accordion-header">
-      CODE Functional Leads
-      <span class="accordion-icon">+</span>
+    <!-- CODE Program Leads -->
+    <div class="accordion-item border border-gray-200 mb-2.5 rounded-lg overflow-hidden">
+      <button class="accordion-header w-full bg-gray-100 text-gray-800 px-6 py-5 text-left text-lg font-medium flex justify-between items-center cursor-pointer border-none hover:bg-[#7a1f1f] hover:text-gray-200 transition-colors duration-300">
+        CODE Program Leads <span class="accordion-icon text-2xl font-bold transition-transform duration-300">+</span>
+      </button>
+      <div class="accordion-content max-h-0 overflow-hidden transition-all duration-300 bg-white px-5">
+        <div class="py-6 max-w-[900px] mx-auto">
+          <!-- Bharathi - centered top -->
+          <div class="flex justify-center mb-5">
+            <div class="bg-white rounded-2xl p-6 text-center border border-gray-200 shadow-md transition-all hover:-translate-y-2 hover:shadow-xl w-full max-w-[260px]">
+              <img src="{{ url_for('static', filename='images/bharathi.jpg') }}" alt="Bharathi" class="w-[100px] h-[100px] object-cover rounded-full border-4 border-gray-100 shadow mx-auto mb-3">
+              <h3 class="text-base font-semibold text-gray-800">Bharathi</h3>
+              <p class="text-sm text-black">Chief Operating Officer, CODE</p>
+              <p class="text-sm text-gray-500">IIT Madras</p>
+              <a href="#" class="view-profile inline-flex items-center gap-1.5 mt-2 text-sm font-medium text-blue-600 no-underline hover:underline" data-employee="bharathi">
+                <img src="{{ url_for('static', filename='images/profile.svg') }}" alt="" class="w-7 h-7 rounded-none object-contain"> View Profile
+              </a>
+            </div>
+          </div>
+          <!-- 4 leads grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 justify-items-center">
+            {% set prog_leads = [
+              {'key':'ambica','img':'ambica.jpg','name':'Ambica Elango','role':'Program Manager, BS Degree'},
+              {'key':'lakshmi','img':'lakshmi.jpg','name':'Lakshmi Priya','role':'Program Manager, NPTEL'},
+              {'key':'kamala','img':'kamala.jpg','name':'Kamala Ramakrishnan','role':'Program Manager, CODE Programs'},
+              {'key':'sivagami','img':'sivagami.jpg','name':'Sivagami V','role':'Project Manager, Web enabled PG Programs'}
+            ] %}
+            {% for l in prog_leads %}
+            <div class="bg-white rounded-2xl p-5 text-center border border-gray-200 shadow-md transition-all hover:-translate-y-2 hover:shadow-xl w-full max-w-[220px]">
+              <img src="{{ url_for('static', filename='images/' + l.img) }}" alt="{{ l.name }}" class="w-[90px] h-[90px] object-cover rounded-full border-4 border-gray-100 shadow mx-auto mb-3">
+              <h3 class="text-sm font-semibold text-gray-800">{{ l.name }}</h3>
+              <p class="text-xs text-black mt-1">{{ l.role }}</p>
+              <a href="#" class="view-profile inline-flex items-center gap-1.5 mt-2 text-xs font-medium text-blue-600 no-underline hover:underline" data-employee="{{ l.key }}">
+                <img src="{{ url_for('static', filename='images/profile.svg') }}" alt="" class="w-6 h-6 rounded-none object-contain"> View Profile
+              </a>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+<!-- CODE Functional Leads -->
+  <div class="accordion-item border border-gray-200 mb-2.5 rounded-lg overflow-hidden">
+    <button class="accordion-header w-full bg-gray-100 text-gray-800 px-6 py-5 text-left text-lg font-medium flex justify-between items-center cursor-pointer border-none hover:bg-[#7a1f1f] hover:text-gray-200 transition-colors duration-300">
+      CODE Functional Leads <span class="accordion-icon text-2xl font-bold transition-transform duration-300">+</span>
     </button>
-    <div class="accordion-content">
-      <div class="container function-leads-grid">
-
-        <div class="employee-card">
-          <img src="{{ url_for('static', filename='images/jayakrishnan.jpg') }}" alt="Jane Smith">
-          <h3>Dr. Jayakrishnan</h3>
-          <p style="color: black;">Education and Technology</p>
-          <p>IIT Madras</p>
-          <a href="#" class="view-profile" data-employee="jayakrishnan">
-            <img src="{{ url_for('static', filename='images/profile.svg') }}" alt="Profile Icon" class="profile-icon">
-            View Profile
+    <div class="accordion-content max-h-0 overflow-hidden transition-all duration-300 bg-white px-5">
+      <!-- ✅ FIXED: Always 3 cards per row, centered last 3 cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 py-6 max-w-[900px] mx-auto justify-items-center">
+        {% set func_leads = [
+          {'key':'jayakrishnan','img':'jayakrishnan.jpg','name':'Dr. Jayakrishnan','role':'Head, Education and Technology'},
+          {'key':'thejesh','img':'thejesh.jpg','name':'Thejesh GN','role':'Technical Lead, CODE Tech'},
+          {'key':'rishav','img':'rishav.jpg','name':'Rishav Thakker','role':'Technical Lead, CODE Tech'},
+          {'key':'sasidharan','img':'sasidharan.jpg','name':'Sasidharan Velu','role':'Technical Lead, CODE Tech'},
+          {'key':'karuppasamy','img':'karuppasamy.jpeg','name':'Karuppasamy V','role':'Senior Software Developer, CODE Tech'},
+          {'key':'jayabala','img':'jayabala.jpg','name':'Jayabala Subramaniam','role':'Senior Manager, CSR'},
+          {'key':'arun','img':'arun.jpg','name':'Arun Ramachandran','role':'Head, Marketing'},
+          {'key':'anitha','img':'anitha.jpg','name':'M Anitha','role':'Senior Manager, Exam Delivery'},
+          {'key':'pradeepa','img':'pradeepa.jpg','name':'Pradeepa S','role':'Senior Manager, Studio'}
+        ] %}
+        {% for l in func_leads %}
+        <div class="bg-white rounded-2xl p-4 text-center border border-gray-200 shadow-md transition-all hover:-translate-y-2 hover:shadow-xl w-full max-w-[260px]
+                    {% if loop.index == 7 %}sm:col-start-1{% endif %}
+                    {% if loop.index == 8 %}sm:col-start-2{% endif %}
+                    {% if loop.index == 9 %}sm:col-start-3{% endif %}">
+          <img src="{{ url_for('static', filename='images/' + l.img) }}" alt="{{ l.name }}" class="w-[90px] h-[90px] object-cover rounded-full border-4 border-gray-100 shadow mx-auto mb-3">
+          <h3 class="text-sm font-semibold text-gray-800">{{ l.name }}</h3>
+          <p class="text-xs text-black mt-1">{{ l.role }}</p>
+          <a href="#" class="view-profile inline-flex items-center gap-1 mt-2 text-xs font-medium text-blue-600 no-underline hover:underline" data-employee="{{ l.key }}">
+            <img src="{{ url_for('static', filename='images/profile.svg') }}" alt="" class="w-6 h-6 rounded-none object-contain"> View Profile
           </a>
         </div>
-
-        <div class="employee-card">
-          <img src="{{ url_for('static', filename='images/thejesh.jpg') }}" alt="Jane Smith">
-          <h3>Thejesh GN</h3>
-          <p style="color: black;">Workflow Team</p>
-          <p>IIT Madras</p>
-          <a href="#" class="view-profile" data-employee="thejesh">
-            <img src="{{ url_for('static', filename='images/profile.svg') }}" alt="Profile Icon" class="profile-icon">
-            View Profile
-          </a>
-        </div>
-
-        <div class="employee-card">
-          <img src="{{ url_for('static', filename='images/rishav.jpg') }}" alt="Jane Smith">
-          <h3>Rishav Thakker</h3>
-          <p style="color: black;">SEEK Portal</p>
-          <p>IIT Madras</p>
-          <a href="#" class="view-profile" data-employee="rishav">
-            <img src="{{ url_for('static', filename='images/profile.svg') }}" alt="Profile Icon" class="profile-icon">
-            View Profile
-          </a>
-        </div>
-        <div class="employee-card">
-          <img src="{{ url_for('static', filename='images/sasidharan.jpg') }}" alt="Jane Smith">
-          <h3>Sasidharan Velu</h3>
-          <p style="color: black;">SEEK Portal</p>
-          <p>IIT Madras</p>
-          <a href="#" class="view-profile" data-employee="sasidharan">
-            <img src="{{ url_for('static', filename='images/profile.svg') }}" alt="Profile Icon" class="profile-icon">
-            View Profile
-          </a>
-        </div>
-
-        <div class="employee-card">
-          <img src="{{ url_for('static', filename='images/karuppasamy.jpeg') }}" alt="Jane Smith">
-          <h3>Karuppasamy V</h3>
-          <p style="color: black;">CODE Tech Head</p>
-          <p>IIT Madras</p>
-          <a href="#" class="view-profile" data-employee="karuppasamy">
-            <img src="{{ url_for('static', filename='images/profile.svg') }}" alt="Profile Icon" class="profile-icon">
-            View Profile
-          </a>
-        </div>
-
-
-        <div class="employee-card">
-          <img src="{{ url_for('static', filename='images/jayabala.jpg') }}" alt="Jane Smith">
-          <h3>Jayabala Subramaniam</h3>
-          <p style="color: black;">CSR</p>
-          <p>IIT Madras</p>
-          <a href="#" class="view-profile" data-employee="jayabala">
-            <img src="{{ url_for('static', filename='images/profile.svg') }}" alt="Profile Icon" class="profile-icon">
-            View Profile
-          </a>
-        </div>  
-
-        <div class="employee-card">
-          <img src="{{ url_for('static', filename='images/arun.jpg') }}" alt="Jane Smith">
-          <h3>Arun Ramachandran</h3>
-          <p style="color: black;">Marketing</p>
-          <p>IIT Madras</p>
-          <a href="#" class="view-profile" data-employee="arun">
-            <img src="{{ url_for('static', filename='images/profile.svg') }}" alt="Profile Icon" class="profile-icon">
-            View Profile
-          </a>
-        </div>  
-
-        <div class="employee-card">
-          <img src="{{ url_for('static', filename='images/anitha.jpg') }}" alt="Jane Smith">
-          <h3>M Anitha</h3>
-          <p style="color: black;">Exam</p>
-          <p>IIT Madras</p>
-          <a href="#" class="view-profile" data-employee="anitha">
-            <img src="{{ url_for('static', filename='images/profile.svg') }}" alt="Profile Icon" class="profile-icon">
-            View Profile
-          </a>
-        </div>
-
-        <div class="employee-card">
-          <img src="{{ url_for('static', filename='images/pradeepa.jpg') }}" alt="Jane Smith">
-          <h3>Pradeepa S</h3>
-          <p style="color: black;">Studio</p>
-          <p>IIT Madras</p>
-          <a href="#" class="view-profile" data-employee="pradeepa">
-            <img src="{{ url_for('static', filename='images/profile.svg') }}" alt="Profile Icon" class="profile-icon">
-            View Profile
-          </a>
-        </div>
-
-
-        <div class="employee-card">
-          <img src="{{ url_for('static', filename='images/sripriya.jpeg') }}" alt="Jane Smith">
-          <h3>Sripriya</h3>
-          <p style="color: black;">Accounts</p>
-          <p>IIT Madras</p>
-          <a href="#" class="view-profile" data-employee="sripriya">
-            <img src="{{ url_for('static', filename='images/profile.svg') }}" alt="Profile Icon" class="profile-icon">
-            View Profile
-          </a>
-        </div>
-
-
-        <div class="employee-card">
-          <img src="{{ url_for('static', filename='images/employee.png') }}" alt="Jane Smith">
-          <h3>Azhagu Sangeetha P K</h3>
-          <p style="color: black;">Accounts</p>
-          <p>IIT Madras</p>
-          <a href="#" class="view-profile" data-employee="sangeetha">
-            <img src="{{ url_for('static', filename='images/profile.svg') }}" alt="Profile Icon" class="profile-icon">
-            View Profile
-          </a>
-        </div>
-
-        <div class="employee-card">
-          <img src="{{ url_for('static', filename='images/rajalakshmi.jpg') }}" alt="Jane Smith">
-          <h3>Rajalekshmy S. Balasubramanian</h3>
-          <p style="color: black;">Accounts Manager</p>
-          <p>IIT Madras</p>
-          <a href="#" class="view-profile" data-employee="rajalekshmy">
-            <img src="{{ url_for('static', filename='images/profile.svg') }}" alt="Profile Icon" class="profile-icon">
-            View Profile
-          </a>
-        </div>
-
-
+        {% endfor %}
       </div>
     </div>
   </div>
 
-
-      </div>
-    </div>
   </div>
-
 </section>
-</section>
+
+<!-- ===== COORDINATOR MODAL ===== -->
 
 <div id="employeeModal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
   <div class="modal-content" role="document">
@@ -594,6 +332,17 @@
 <!---------------------------NO CHANGE UP ------------------------------------------------------->
 
 
+
+
+<!-- Tooltip box for teams (hidden by default) -->
+<div id="team-tooltip" class="team-tooltip"></div>
+
+
+
+
+
+
+
 <section id="orgchart" class="section-title">
   <h2>
     <span class="code-highlight">ORGANIZATION</span>
@@ -603,6 +352,7 @@
 
 
 <section id="orgchartwrapper" class="org-chart-wrapper">
+
   <div class="org-chart">
     <ul>
       <li>
@@ -620,17 +370,17 @@
             <ul>
               <!-- BS DEGREE -->
               <li>
-                <a href="#program-stats" 
-                  class="org-chart-link org-node node-department bs node-program bs no-connector-circle" 
+                <a href="#program-stats"
+                  class="org-chart-link org-node node-department bs node-program bs no-connector-circle"
                   data-program="bs">
                   <img src="{{ url_for('static', filename='images/logo-bs-degree.png') }}" alt="IITM BS Degree Logo">
                 </a>
                 <ul class="vertical-list">
-                  <li><a href="#team-section" class="org-node node-subteam" data-team="BS Degree - Support">Support</a></li>
+                  <li><a href="#team-section" class="org-node node-subteam" data-team="BS Degree - Operations and Support">Operations and Support</a></li>
                   <li><a href="#team-section" class="org-node node-subteam" data-team="BS Degree - Portal">Portal</a></li>
                   <li><a href="#team-section" class="org-node node-subteam" data-team="BS Degree - Tech and Data">Tech and Data</a></li>
                   <li><a href="#team-section" class="org-node node-subteam" data-team="BS Degree - Instructors">Instructors</a></li>
-                  <li><a href="#team-section" class="org-node node-subteam" data-team="BS Degree - IIC">IIC</a></li>
+                  <li><a href="#team-section" class="org-node node-subteam" data-team="BS Degree - IIC">Placements and Internships</a></li>
                   <li><a href="#team-section" class="org-node node-subteam" data-team="BS Degree -  Student Affairs">Student Affairs</a></li>
                   <li><a href="#team-section" class="org-node node-subteam" data-team="BS Degree - CODE Chapters">CODE Chapters</a></li>
                 </ul>
@@ -638,8 +388,8 @@
 
               <!-- NPTEL -->
               <li>
-                <a href="#program-stats" 
-                  class="org-chart-link org-node node-department NPTEL node-program nptel no-connector-circle" 
+                <a href="#program-stats"
+                  class="org-chart-link org-node node-department NPTEL node-program nptel no-connector-circle"
                   data-program="nptel">
                   <img src="{{ url_for('static', filename='images/logo-nptel.png') }}" alt="NPTEL Logo">
                 </a>
@@ -653,8 +403,8 @@
 
               <!-- WMT (PG) -->
               <li>
-                <a href="#program-stats" 
-                  class="org-chart-link org-node node-department webpg node-program pg no-connector-circle" 
+                <a href="#program-stats"
+                  class="org-chart-link org-node node-department webpg node-program pg no-connector-circle"
                   data-program="wmt">
                   <img src="{{ url_for('static', filename='images/logo-pg.png') }}" alt="PG Logo">
                 </a>
@@ -667,8 +417,8 @@
 
               <!-- OTHER CODE PROGRAMS -->
               <li>
-                <a href="#program-stats" 
-                  class="org-chart-link org-node node-department teal" 
+                <a href="#program-stats"
+                  class="org-chart-link org-node node-department teal"
                   data-program="other">
                   <img src="{{ url_for('static', filename='images/logo-main.png') }}" alt="CODE Logo">
                 </a>
@@ -684,9 +434,9 @@
 
           <!-- FUNCTIONS NODE -->
           <li>
-            <a href="#program-stats" 
-              class="org-chart-link org-node node-department purple no-connector-circle" 
-              data-program="functions" 
+            <a href="#program-stats"
+              class="org-chart-link org-node node-department purple no-connector-circle"
+              data-program="functions"
               data-tooltip="Function Teams support CODE Programs with over 70+ Employees">
               <span class="node-title">FUNCTIONS</span>
             </a>
@@ -696,8 +446,8 @@
               <li><a href="#team-section" class="org-node node-function" data-team="Translation transcription">Translation & Transcription</a></li>
               <li><a href="#team-section" class="org-node node-function" data-team="Exam">Exam</a></li>
               <li><a href="#team-section" class="org-node node-function" data-team="Studio">Studio</a></li>
-              <li><a href="#team-section" class="org-node node-function" data-team="CSR">CSR</a></li>
-              <li><a href="#team-section" class="org-node node-function" data-team="Tech team">Tech Team</a></li>
+              <li><a href="#team-section" class="org-node node-function" data-team="CSR">Corporate Relations and CSR</a></li>
+              <li><a href="#team-section" class="org-node node-function" data-team="CODE Tech">CODE Tech</a></li>
               <li><a href="#team-section" class="org-node node-function" data-team="SEEK">SEEK Portal</a></li>
               <li><a href="#team-section" class="org-node node-function" data-team="Workflow">Workflow</a></li>
             </ul>
@@ -715,7 +465,7 @@
 
 <section id="program-stats" class="program-stats-section">
   <div class="stats-container">
-    
+
     <div id="stats-panel" class="stats-panel">
 
       <div class="stats-placeholder">
@@ -837,7 +587,7 @@
         </div>
       </div>
 
-      
+
     </div>
   </div>
 </section>
@@ -879,14 +629,14 @@
               <h2 id="profileModalName" class="profile-detail-right-name"></h2>
 
               <!-- ⭐ BADGE IMAGE HERE, hidden by default ⭐ -->
-              <img id="profileModalBadge" 
-                  class="profile-modal-badge" 
-                  src="" 
-                  alt="Experience Badge" 
+              <img id="profileModalBadge"
+                  class="profile-modal-badge"
+                  src=""
+                  alt="Experience Badge"
                   style="display:none;">
           </div>
 
-          
+
 
           <p id="profileModalRole" class="profile-detail-right-title"></p>
           <img src="{{ url_for('static', filename='images/stars-notes-icon.svg') }}" alt="Stars and Notes icon" class="profile-detail-stars-notes-icon">
@@ -946,11 +696,11 @@
           <li class="list-item active" data-team="ALL" role="listitem">ALL</li>
 
           <!-- BS Degree -->
-          <li class="list-item" data-team="BS Degree - Support" role="listitem">BS Degree - Support</li>
+          <li class="list-item" data-team="BS Degree - Operations and Support" role="listitem">BS Degree - Operations and Support</li>
           <li class="list-item" data-team="BS Degree - Portal" role="listitem">BS Degree - Portal</li>
           <li class="list-item" data-team="BS Degree - Tech and Data" role="listitem">BS Degree - Tech and Data</li>
           <li class="list-item" data-team="BS Degree - Instructors" role="listitem">BS Degree - Instructors</li>
-          <li class="list-item" data-team="BS Degree - IIC" role="listitem">BS Degree - IIC</li>
+          <li class="list-item" data-team="BS Degree - IIC" role="listitem">BS Degree - Placements and Internships</li>
           <li class="list-item" data-team="BS Degree -  Student Affairs" role="listitem">BS Degree - Student Affairs</li>
           <li class="list-item" data-team="BS Degree - CODE Chapters" role="listitem">BS Degree - CODE Chapters</li>
 
@@ -977,10 +727,10 @@
           <li class="list-item" data-team="Translation transcription" role="listitem">Translation and Transcription</li>
           <li class="list-item" data-team="Exam" role="listitem">Exam</li>
           <li class="list-item" data-team="Studio" role="listitem">Studio</li>
-          <li class="list-item" data-team="CSR" role="listitem">CSR</li>
+          <li class="list-item" data-team="CSR" role="listitem">Corporate Relations and CSR</li>
 
           <!-- Tech Teams -->
-          <li class="list-item" data-team="Tech team" role="listitem">Tech team</li>
+          <li class="list-item" data-team="CODE Tech" role="listitem">CODE Tech</li>
           <li class="list-item" data-team="SEEK" role="listitem">SEEK</li>
           <li class="list-item" data-team="Workflow" role="listitem">Workflow</li>
         </ul>
@@ -998,18 +748,19 @@
           <!-- Badge (show only if emp.yearsAtCODE exists) -->
           <!-- Profile photo -->
           <img src="{{ emp.directPhotoURL }}" alt="{{ emp.fullName }}" class="profile-image">
+
         </div>
 
         <div class="profile-info">
           <h2 class="employee-name">{{ emp.fullName }}</h2>
           {% if emp.badgeURL %}
             {% set badge_num = emp.years %}
-            <img 
+            <img
               src={{ emp.badgeURL }}
               class="experience-badge">
           {% endif %}
 
-          <p class="employee-title">{{ emp.designation }}, {{ emp.normalized_teamname }}</p>
+          <p class="employee-title">{{ emp.designation }}, {{ emp.team }}</p>
           <div class="info-divider"></div>
 
           <a href="#" class="view-profile-link"
@@ -1084,7 +835,7 @@
       <a href="https://www.instagram.com/code_iitm/"  target="_blank"><img src="{{ url_for('static', filename='images/instagram.png') }}" alt="Instagram"></a>
       <a href="https://x.com/CODE_iitm_" target="_blank"><img src="{{ url_for('static', filename='images/twitter.png') }}" alt="Twitter"></a>
       <a href="https://www.youtube.com/@CODE-IITMadras" target="_blank"><img src="{{ url_for('static', filename='images/youtube.png') }}" alt="YouTube"></a>
-      <a href="linkedin.com/company/centre-for-outreach-and-digital-education-code" target="_blank"><img src="{{ url_for('static', filename='images/linkedin.png') }}" alt="LinkedIn"></a>
+      <a href="https://linkedin.com/company/centre-for-outreach-and-digital-education-code" target="_blank"><img src="{{ url_for('static', filename='images/linkedin.png') }}" alt="LinkedIn"></a>
       <a href="https://www.facebook.com/CODEIITM/" target="_blank"><img src="{{ url_for('static', filename='images/facebook.png') }}" alt="Facebook"></a>
     </div>
 
@@ -1182,63 +933,63 @@
     "balaji": {
       name: "Prof. Balaji Srinivasan",
       role: "Advisor, Internships & Placements (IIC)",
-      desc: "Prof. Balaji Srinivasan is a seasoned faculty member in the Department of Electrical Engineering at IIT Madras, currently serving as the Advisor for Internships & Placements in the IIC (Industry Interaction Cell) of the BS Degree Programme. With a PhD from The University of New Mexico (2000) and more than 20 years of academic and industrial experience at IIT Madras, his research spans active and passive optical components, fiber-optic sensors, fiber lasers and their applications. In his role as Advisor for the BS Degree Programme’s placement efforts, Prof. Srinivasan works to connect learners with industry opportunities, strengthen employer partnerships and guide students in building career-ready skills. His focus is on ensuring that the curriculum, internships and placement pipelines are aligned with current industry expectations and emerging technologies, thereby empowering students to make meaningful transitions from the academic environment to professional roles.",
-      image: "{{ url_for('static', filename='images/balaji.png') }}"      
+      desc: "Prof. Balaji Srinivasan is a seasoned faculty member in the Department of Electrical Engineering at IIT Madras, currently serving as the Advisor for Internships & Placements in the IIC (Industry Interaction Cell) of the BS Degree program. With a PhD from The University of New Mexico (2000) and more than 20 years of academic and industrial experience at IIT Madras, his research spans active and passive optical components, fiber-optic sensors, fiber lasers and their applications. In his role as Advisor for the BS Degree program’s placement efforts, Prof. Srinivasan works to connect learners with industry opportunities, strengthen employer partnerships and guide students in building career-ready skills. His focus is on ensuring that the curriculum, internships and placement pipelines are aligned with current industry expectations and emerging technologies, thereby empowering students to make meaningful transitions from the academic environment to professional roles.",
+      image: "{{ url_for('static', filename='images/balaji.png') }}"
     },
 
     "sameen": {
       name: "Prof. A Sameen",
-      role: "Coordinator, Web-enabled PG Programme in Aerospace Engineering",
-      desc: "Prof. A Sameen is a Professor in the Department of Aerospace Engineering at IIT Madras, with expertise in computational fluid dynamics, transition and turbulence phenomena in aerodynamics and aerospace systems. He serves as Coordinator for the Web-enabled PG Programme in Aerospace Engineering, overseeing curriculum design, delivery of online modules and ensuring the programme aligns with industry needs and emerging aerospace technology trends. Under his leadership, the programme extends IIT Madras’ academic excellence to working professionals worldwide, enabling up-skilling in aerospace design, simulation and system integration via flexible digital learning channels.",
+      role: "Coordinator, Web-enabled PG program in Aerospace Engineering",
+      desc: "Prof. A Sameen is a Professor in the Department of Aerospace Engineering at IIT Madras, with expertise in computational fluid dynamics, transition and turbulence phenomena in aerodynamics and aerospace systems. He serves as Coordinator for the Web-enabled PG program in Aerospace Engineering, overseeing curriculum design, delivery of online modules and ensuring the program aligns with industry needs and emerging aerospace technology trends. Under his leadership, the program extends IIT Madras’ academic excellence to working professionals worldwide, enabling up-skilling in aerospace design, simulation and system integration via flexible digital learning channels.",
       image: "{{ url_for('static', filename='images/sameen.jpg') }}"
     },
 
     "sridharakumar": {
       name: "Prof. Sridharakumar Narasimhan",
-      role: "Coordinator, Web-enabled PG Programme in Artificial Intelligence & Industrial Artificial Intelligence",
-      desc: "Prof. Sridharakumar Narasimhan is a Professor in the Department of Chemical Engineering at IIT Madras, specialising in process systems engineering, optimization, system identification and data-driven modelling for industrial applications. He coordinates the Web-enabled PG Programme in Artificial Intelligence & Industrial Artificial Intelligence, steering the development of online coursework, interactive modules and applied AI labs tailored to industrial contexts. His role ensures that working professionals gain access to cutting-edge AI skills delivered by IIT Madras, bridging academia and industry needs in the domain of intelligent systems.",
+      role: "Coordinator, Web-enabled PG program in Artificial Intelligence & Industrial Artificial Intelligence",
+      desc: "Prof. Sridharakumar Narasimhan is a Professor in the Department of Chemical Engineering at IIT Madras, specialising in process systems engineering, optimization, system identification and data-driven modelling for industrial applications. He coordinates the Web-enabled PG program in Artificial Intelligence & Industrial Artificial Intelligence, steering the development of online coursework, interactive modules and applied AI labs tailored to industrial contexts. His role ensures that working professionals gain access to cutting-edge AI skills delivered by IIT Madras, bridging academia and industry needs in the domain of intelligent systems.",
       image: "{{ url_for('static', filename='images/sridharakumar.jpg') }}"
     },
 
     "chester": {
       name: "Prof. Chester Rebeiro",
-      role: "Coordinator, Web-enabled M.Tech Programme in Computer Science Engineering",
-      desc: "Prof. Chester Rebeiro is an Associate Professor in the Department of Computer Science and Engineering at IIT Madras with research interests in hardware security, applied cryptography, side-channel analysis and operating-system security. He serves as Coordinator for the Web-enabled M.Tech Programme in Computer Science Engineering, guiding the online curriculum design, delivery of live/recorded modules and integration of practical, security-centric projects. His leadership ensures that professionals have access to rigorous, advanced CSE training from IIT Madras in a flexible, online format.",
+      role: "Coordinator, Web-enabled M.Tech program in Computer Science Engineering",
+      desc: "Prof. Chester Rebeiro is an Associate Professor in the Department of Computer Science and Engineering at IIT Madras with research interests in hardware security, applied cryptography, side-channel analysis and operating-system security. He serves as Coordinator for the Web-enabled M.Tech program in Computer Science Engineering, guiding the online curriculum design, delivery of live/recorded modules and integration of practical, security-centric projects. His leadership ensures that professionals have access to rigorous, advanced CSE training from IIT Madras in a flexible, online format.",
       image: "{{ url_for('static', filename='images/chester.jpg') }}"
     },
 
     "krishnakannan": {
       name: "Prof. Krishna Kannan",
-      role: "Coordinator, Web-enabled PG Programme in Mechanical Engineering (Specialisation: Mechanical Design)",
-      desc: "Prof. Krishna Kannan is a Professor in the Department of Mechanical Engineering at IIT Madras, specialising in mechanics of filled elastomers, thermodynamical frameworks for reacting systems and constitutive modelling of visco-elastic materials. He coordinates the Web-enabled PG Programme in Mechanical Engineering with specialisation in Mechanical Design, overseeing online course modules, design case studies and interactive workshops. His role ensures that the online programme provides deep expertise in mechanical design principles, aligned with industry and research demands, accessible to working professionals anywhere.",
+      role: "Coordinator, Web-enabled PG program in Mechanical Engineering (Specialisation: Mechanical Design)",
+      desc: "Prof. Krishna Kannan is a Professor in the Department of Mechanical Engineering at IIT Madras, specialising in mechanics of filled elastomers, thermodynamical frameworks for reacting systems and constitutive modelling of visco-elastic materials. He coordinates the Web-enabled PG program in Mechanical Engineering with specialisation in Mechanical Design, overseeing online course modules, design case studies and interactive workshops. His role ensures that the online program provides deep expertise in mechanical design principles, aligned with industry and research demands, accessible to working professionals anywhere.",
       image: "{{ url_for('static', filename='images/krishnakannan.jpg') }}"
     },
 
     "anand": {
       name: "Prof. Anand Krishnasamy",
-      role: "Coordinator, Web-enabled PG Programme in Mechanical Engineering (Specialisation: Automotive Technology)",
-      desc: "Prof. Anand Krishnasamy is a Professor in the Department of Mechanical Engineering at IIT Madras. He has over 15 years of teaching and more than 20 years of research experience in engine and fuel technologies, low-temperature combustion engines, alternative fuels and automotive systems. As Coordinator of the Web-enabled PG Programme in Mechanical Engineering with specialisation in Automotive Technology, he drives the curriculum development, online delivery and practical-lab integration of cutting-edge automotive research. His leadership enables working professionals to up-skill in automotive technology under the banner of IIT Madras via flexible online learning.",
+      role: "Coordinator, Web-enabled PG program in Mechanical Engineering (Specialisation: Automotive Technology)",
+      desc: "Prof. Anand Krishnasamy is a Professor in the Department of Mechanical Engineering at IIT Madras. He has over 15 years of teaching and more than 20 years of research experience in engine and fuel technologies, low-temperature combustion engines, alternative fuels and automotive systems. As Coordinator of the Web-enabled PG program in Mechanical Engineering with specialisation in Automotive Technology, he drives the curriculum development, online delivery and practical-lab integration of cutting-edge automotive research. His leadership enables working professionals to up-skill in automotive technology under the banner of IIT Madras via flexible online learning.",
       image: "{{ url_for('static', filename='images/anand.jpg') }}"
     },
 
     "janakiramanv": {
       name: "Prof. Janakiraman V",
-      role: "Coordinator, Web-enabled PG Programme in Electrical Engineering",
-      desc: "Prof. Janakiraman V is an Associate Professor in the Department of Electrical Engineering at IIT Madras, specialising in integrated circuits and systems, low-power circuit design and hardware implementations for machine-learning hardware. He serves as Coordinator for the Web-enabled PG Programme in Electrical Engineering, configuring online modules, managing remote labs and aligning the programme with emerging electrical and electronic system trends. Under his guidance, the programme provides flexible access to IIT Madras’ expertise in electrical engineering to professionals and engineers globally.",
+      role: "Coordinator, Web-enabled PG program in Electrical Engineering",
+      desc: "Prof. Janakiraman V is an Associate Professor in the Department of Electrical Engineering at IIT Madras, specialising in integrated circuits and systems, low-power circuit design and hardware implementations for machine-learning hardware. He serves as Coordinator for the Web-enabled PG program in Electrical Engineering, configuring online modules, managing remote labs and aligning the program with emerging electrical and electronic system trends. Under his guidance, the program provides flexible access to IIT Madras’ expertise in electrical engineering to professionals and engineers globally.",
       image: "{{ url_for('static', filename='images/janakiraman.jpg') }}"
     },
 
     "shankarram": {
       name: "Prof. C. S. Shankarram",
-      role: "Coordinator, Web-enabled PG Programme in E-Mobility",
-      desc: "Prof. C. Shankarram acts as Coordinator for the web-enabled PG programme in E-Mobility, overseeing curriculum, online module development and industry-relevant labs in electric-mobility systems. His role advances the delivery of IIT Madras-quality digital education in the rapidly growing e-mobility sector for working professionals, enabling access to specialised training in electric vehicles, battery systems and power-electronics online.",
+      role: "Coordinator, Web-enabled PG program in E-Mobility",
+      desc: "Prof. C. Shankarram acts as Coordinator for the web-enabled PG program in E-Mobility, overseeing curriculum, online module development and industry-relevant labs in electric-mobility systems. His role advances the delivery of IIT Madras-quality digital education in the rapidly growing e-mobility sector for working professionals, enabling access to specialised training in electric vehicles, battery systems and power-electronics online.",
       image: "{{ url_for('static', filename='images/shankarram.jpg') }}"
     },
 
     "rajagopalan": {
       name: "Prof. Rajagopalan Srinivasan",
-      role: "Coordinator, Web-enabled PG Programme in Process Safety",
-      desc: "Prof. Rajagopalan Srinivasan is a Professor in the Department of Chemical Engineering at IIT Madras, and serves as Coordinator for the Web-enabled PG Programme in Process Safety. In his role, he is guiding the creation and delivery of a flexible online curriculum aimed at working professionals in manufacturing, energy and process industries to enhance workplace safety, hazard-identification and risk-mitigation expertise. By leveraging the online mode, he ensures that IIT Madras’ rigorous engineering education reaches practitioners committed to safer industrial systems worldwide.",
+      role: "Coordinator, Web-enabled PG program in Process Safety",
+      desc: "Prof. Rajagopalan Srinivasan is a Professor in the Department of Chemical Engineering at IIT Madras, and serves as Coordinator for the Web-enabled PG program in Process Safety. In his role, he is guiding the creation and delivery of a flexible online curriculum aimed at working professionals in manufacturing, energy and process industries to enhance workplace safety, hazard-identification and risk-mitigation expertise. By leveraging the online mode, he ensures that IIT Madras’ rigorous engineering education reaches practitioners committed to safer industrial systems worldwide.",
       image: "{{ url_for('static', filename='images/rajagopalan.jpg') }}"
     },
 
@@ -1253,8 +1004,8 @@
 
     "lakshmi": {
       name: "Lakshmi Priya",
-      role: "Senior Project Manager & NPTEL In-charge",
-      desc: "Lakshmi Priya is a Senior Project Manager at CODE, IIT Madras, overseeing the end-to-end management of the SWAYAM and NPTEL platforms. She leads large-scale NPTEL course operations, nationwide examinations, and multi-team coordination, ensuring seamless collaboration between IIT faculty, partner institutions, and learners. With over a decade of experience in EdTech operations, she has managed more than 8000 courses, impacting over 3.4 crore learners. Her leadership drives quality assurance, process optimization, and mentoring across teams, ensuring efficient delivery of IIT Madras’s digital education initiatives. Her vision is to advance as a strategic leader in EdTech, driving innovation in scalable, learner-centric systems that enhance access to high-quality education.",
+      role: "NPTEL In-charge",
+      desc: "Lakshmi Priya R brings over 12 years of experience in leading and scaling large-scale digital education initiatives across the IITs and IISc through NPTEL. She has progressive experience in managing multiple learning management systems (LMS) for online platforms, along with strong expertise in large-scale project and program management. At CODE, IIT Madras, she manages the end-to-end operations of the SWAYAM and NPTEL platforms, overseeing complex program life cycles that include course onboarding, academic coordination, nationwide examinations, learner support, and multi-stakeholder execution across semesters. Having managed operations for more than 8,000 courses and supported over 3.4 crore learners nationwide, she plays a key role in ensuring quality, consistency, and operational scalability across the IITs and IISc online education ecosystem through SWAYAM–NPTEL. Her strengths include process design, cross-functional coordination with faculty and partner institutions, governance, and mentoring high-performing teams. Driven by a strong focus on efficiency, compliance, and learner-centric outcomes, Lakshmi Priya continues to strengthen operational excellence and drive continuous improvement across platforms and programs, contributing to the sustained growth and national impact of digital education initiatives.",
       image: "{{ url_for('static', filename='images/lakshmi.jpg') }}"
     },
 
@@ -1301,9 +1052,9 @@
     },
 
     "sangeetha": {
-      name: "Azhagu Sangeetha P K",
+      name: "Sangeetha Jeyakumar",
       role: "Accounts Head",
-      desc: "Azhagu Sangeetha P K serves as the Accounts Head at CODE, IIT Madras, bringing over 18 years of experience in financial operations, budgeting, and compliance. She manages high-value projects exceeding ₹200 crores, ensuring audit readiness and financial discipline across initiatives. Leading a 10-member team, she oversees fund flow, vendor management, and process automation to enhance efficiency. A Six Sigma AI Yellow Belt certified professional, she has successfully streamlined CSR fund allocation and financial closure processes. Her focus lies in driving digital transformation and innovation within finance, ensuring transparency and accountability in all CODE operations.",
+      desc: "Ms. Sangeetha Jeyakumar is the Senior Manager – Finance & Accounts at the Centre for Outreach and Digital Education (CODE), Indian Institute of Technology Madras (IIT Madras), with over 18 years of experience in corporate and institutional finance. She oversees financial planning and budgeting, fund management, tendering, statutory compliance, financial reporting, and audit coordination for academic and digital education programs. She has previously worked with Tata Consultancy Services, Capgemini, Zenta Knowledge India Pvt. Ltd., Lycatel Business Outsourcing, and ICICI Foundation, and is a Six Sigma Yellow Belt–certified professional with a strong focus on governance, internal controls, and audit readiness. She is focused on advancing into a Director – Finance role, contributing at the executive level through strategic financial stewardship, risk governance, and sustainable institutional growth.",
       image: "{{ url_for('static', filename='images/employee.png') }}"
     },
 
@@ -1333,7 +1084,7 @@
       name: "Rajalekshmy S. Balasubramanian",
       role: "Accounts Team (BS, NPTEL & CODE)",
       desc: "Rajalekshmy S. Balasubramanian is a Chartered Accountant with 15 years of experience in accounts, audit, taxation, PFMS, and financial software development. She previously led the GST team at IIT Madras (IC&SR) and contributed to the Tula taxation software development from 2015 to 2021. She also headed Finance & Accounts at the M.S. Swaminathan Research Foundation between 2021 and 2024. At CODE, she oversees the financial operations of Conference, CEP, and UOP projects while driving automation initiatives with the tech team. Her areas of interest include strengthening end-to-end financial processes, software transitions, and exploring applications of AI in finance.",
-      image: "{{ url_for('static', filename='images/rajalekshmy.jpg') }}"
+      image: "{{ url_for('static', filename='images/rajalakshmi.jpg') }}"
     },
 
     "jayabala": {
@@ -1381,7 +1132,7 @@
 
 
 
-    // Add more entries 
+    // Add more entries
   };
 
 
@@ -1396,7 +1147,7 @@
     document.getElementById("modalDesc").innerText = data.desc;
     document.getElementById("modalImage").src = data.image;
 
-   
+
     document.getElementById("modalBadgeName").innerText = data.name;
     document.getElementById("modalBadgeRole").innerText = data.role;
 
@@ -1454,7 +1205,7 @@
 
 
 
- 
+
 document.addEventListener("DOMContentLoaded", function () {
 
     // --- 1. TEAM MEMBER MODAL LOGIC ---
@@ -1514,34 +1265,12 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         });
     }
-  
-
-    const sidebarItems = document.querySelectorAll(".sidebar-list .list-item");
-    const employeeCards = document.querySelectorAll(".employee-profile-card");
-
-    sidebarItems.forEach(item => {
-        item.addEventListener("click", function () {
-            // Get the team to filter by from the clicked item's data attribute
-            const selectedTeam = this.getAttribute("data-team");
-
-            // Visually highlight the active filter
-            sidebarItems.forEach(i => i.classList.remove("active"));
-            this.classList.add("active");
-
-            // Show or hide employee cards based on the selected team
-            employeeCards.forEach(card => {
-                const cardTeam = card.getAttribute("data-team");
-                if (selectedTeam === "ALL" || cardTeam === selectedTeam) {
-                    card.style.display = "flex"; // Or "block" if you prefer
-                } else {
-                    card.style.display = "none";
-                }
-            });
-        });
-    });
 
 
-    
+
+
+
+
     document.addEventListener("keydown", function (event) {
         if (event.key === "Escape") {
             if (profileModal && profileModal.classList.contains("open")) {
@@ -1553,8 +1282,8 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
-}); 
-    
+});
+
 document.addEventListener("DOMContentLoaded", function () {
 
   // Get all the necessary elements
@@ -1577,7 +1306,7 @@ document.addEventListener("DOMContentLoaded", function () {
   if (hamburgerBtn) {
     hamburgerBtn.addEventListener("click", openNavPanel);
   }
-  
+
   // Close the panel when the 'X' button is clicked
   if (closeBtn) {
     closeBtn.addEventListener("click", closeNavPanel);
@@ -1593,10 +1322,42 @@ document.addEventListener("DOMContentLoaded", function () {
         link.addEventListener("click", closeNavPanel);
     });
 
-});     
+});
 
 
 
+const sidebarItems = document.querySelectorAll(".sidebar-list .list-item");
+const employeeCards = document.querySelectorAll(".employee-profile-card");
+const employeeGrid = document.querySelector(".employee-grid-container");
+
+sidebarItems.forEach(item => {
+    item.addEventListener("click", function () {
+        const selectedTeam = this.getAttribute("data-team");
+
+        sidebarItems.forEach(i => i.classList.remove("active"));
+        this.classList.add("active");
+
+        employeeCards.forEach(card => {
+            const cardTeam = card.getAttribute("data-team");
+            card.style.display =
+                (selectedTeam === "ALL" || cardTeam === selectedTeam)
+                ? "flex"
+                : "none";
+        });
+
+        // Scroll + adjust upward for fixed header
+        if (employeeGrid) {
+            setTimeout(() => {
+                const top = employeeGrid.getBoundingClientRect().top + window.scrollY;
+
+                window.scrollTo({
+                    top: top - 120, // ← move UP by 120px (adjust as needed)
+                    behavior: "smooth"
+                });
+            }, 100);
+        }
+    });
+});
 
 
 
@@ -1639,7 +1400,7 @@ window.onload = function() {
 
 
 document.addEventListener("DOMContentLoaded", function () {
-    
+
     // --- YOUR EXISTING SIDEBAR SCRIPT (Keep this as is) ---
     const sidebarItems = document.querySelectorAll(".sidebar-list .list-item");
     const employeeCards = document.querySelectorAll(".employee-profile-card");
@@ -1665,18 +1426,49 @@ document.addEventListener("DOMContentLoaded", function () {
 
             // 4. Find the matching button in the sidebar
             const sidebarButton = document.querySelector(`.sidebar-list .list-item[data-team="${teamName}"]`);
-            
+
             // 5. Programmatically "click" the sidebar button to trigger your filter
             if (sidebarButton) {
                 // Use a short delay to allow the scroll to start before filtering
                 setTimeout(() => {
                     sidebarButton.click();
-                }, 500); 
+                }, 500);
             }
         });
     });
 
 });
+
+
+
+// -------------------------------
+// SORT CARDS WHEN TEAM IS SELECTED
+// -------------------------------
+
+function sortEmployeeCards() {
+    const container = document.getElementById("employeeCardsContainer");
+    const cards = Array.from(container.getElementsByClassName("employee-card"));
+
+    cards.sort((a, b) => {
+        const roleA = a.getAttribute("data-designation") || "";
+        const roleB = b.getAttribute("data-designation") || "";
+        const nameA = a.getAttribute("data-name") || "";
+        const nameB = b.getAttribute("data-name") || "";
+
+        const rankA = getRoleRank(roleA);
+        const rankB = getRoleRank(roleB);
+
+        if (rankA !== rankB) return rankA - rankB;
+
+        return nameA.localeCompare(nameB); // alphabetical fallback
+    });
+
+    // re-attach cards in correct order
+    cards.forEach(card => container.appendChild(card));
+}
+
+
+
 
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -1711,7 +1503,7 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 document.addEventListener("DOMContentLoaded", function () {
-    
+
     const orgChartLinks = document.querySelectorAll('.org-chart-link');
     const statsPanel = document.getElementById('stats-panel');
     const statsCards = document.querySelectorAll('.stats-card');
@@ -1722,7 +1514,7 @@ document.addEventListener("DOMContentLoaded", function () {
     function showStats(programName) {
         // Hide all cards first
         statsCards.forEach(card => card.classList.remove('is-visible'));
-        
+
         // Find and show the matching card
         const cardToShow = document.querySelector(`.stats-card[data-program="${programName}"]`);
         if (cardToShow) {
@@ -1741,15 +1533,15 @@ document.addEventListener("DOMContentLoaded", function () {
     orgChartLinks.forEach(link => {
         link.addEventListener('click', function(event) {
             event.preventDefault(); // Stop the link from jumping
-            
+
             const programName = this.getAttribute('data-program');
             const targetSection = document.getElementById('program-stats');
-            
+
             // Scroll to the stats section
             if (targetSection) {
                 targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }
-            
+
             // Show the corresponding card
             showStats(programName);
         });
@@ -1759,7 +1551,7 @@ document.addEventListener("DOMContentLoaded", function () {
     closeButtons.forEach(button => {
         button.addEventListener('click', hideAllStats);
     });
-    
+
     // ... your other scripts ...
 });
 
@@ -1804,6 +1596,51 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 });
+
+
+
+
+
+
+
+
+
+    // Convert Python dict → JS object safely
+    const teamStats = JSON.parse('{{ team_stats|tojson|safe }}');
+
+    // Tooltip element
+    const tooltip = document.getElementById("team-tooltip");
+
+    // Select all org-chart nodes (update selector according to your HTML)
+    const chartNodes = document.querySelectorAll(".org-chart a");
+
+    chartNodes.forEach(node => {
+        node.addEventListener("mouseenter", function (e) {
+            const team = this.getAttribute("data-team");
+            const stats = teamStats[team];
+
+            if (!stats) return;
+
+            let html = `<strong>${team}</strong><br><br>`;
+            Object.entries(stats).forEach(([designation, count]) => {
+                html += `${designation}: ${count}<br>`;
+            });
+
+            tooltip.innerHTML = html;
+            tooltip.style.display = "block";
+        });
+
+        node.addEventListener("mousemove", function (e) {
+            tooltip.style.left = (e.pageX + 15) + "px";
+            tooltip.style.top = (e.pageY + 15) + "px";
+        });
+
+        node.addEventListener("mouseleave", function () {
+            tooltip.style.display = "none";
+        });
+    });
+
+
 
 
 

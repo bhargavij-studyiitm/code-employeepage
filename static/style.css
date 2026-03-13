@@ -5,6 +5,13 @@ body {
 * {
   font-family: 'Roboto', sans-serif !important;
 }
+img {
+    content-visibility: visible !important;
+}
+
+
+
+
 
 
 
@@ -34,7 +41,7 @@ html {
   position: relative;
   z-index: 2;
   width: 90%;        /* make it narrower than full width */
-  margin: 0 auto; 
+  margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -50,6 +57,8 @@ html {
   font-weight: 600;
   font-size: 16px;
 }
+
+
 
 
 /* Beige navbar below */
@@ -81,7 +90,7 @@ html {
   width: 100%;
   height: auto;
   display: block;
-  
+
 }
 
 /* Logo itself */
@@ -227,9 +236,12 @@ html {
 }
 
 /* 🛑 Pause animation when hovered */
-.banner-carousel:hover .slide {
-  animation-play-state: paused;
+
+.hero-banner {
+    background: #f5f5f5; /* light gray while image loads */
 }
+
+
 
 /* ---- Dots (below carousel) ---- */
 .carousel-dots {
@@ -274,67 +286,60 @@ html {
 
 
 
-
-
-
-
-
+/* Floating celebration badge */
 .celebration-banner {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    background: linear-gradient(90deg, #FF9800, #FF5722); /* Festive Orange/Red */
-    color: white;
-    z-index: 10000; /* Ensure it is on top of everything */
-    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    position: relative;         /* overlay, does NOT push layout */
+    top: 27%;                  /* sits right *under* the header */
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 0;
+    justify-content: center;
+    background: #f7a319;
+    backdrop-filter: blur(6px);
+    color: #7a1f1f;
+
+    padding: 10px 22px;
+    border-radius: 40px;
     display: flex;
     align-items: center;
+    gap: 12px;
+
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    animation: fadeInUp 0.6s ease-out;
+}
+
+/* Text styling */
+.celebration-text {
+    font-size: 1rem;
+    font-weight: 500;
+    white-space: nowrap;
     justify-content: center;
-    padding: 10px 20px;
-    animation: slideDown 0.5s ease-out;
 }
 
-.celebration-content p {
-    margin: 0;
-    font-size: 1.1rem;
-    text-align: center;
+/* Icon animations */
+.confetti-icon,
+.cake-icon {
+    font-size: 1.4rem;
+    display: inline-block;
+    animation: wiggle 1.3s infinite ease-in-out;
 }
 
-.years-badge {
-    background-color: #fff;
-    color: #FF5722;
-    font-weight: bold;
-    padding: 2px 8px;
-    border-radius: 10px;
-    margin: 0 5px;
+/* Slightly different speed for variation */
+.cake-icon {
+    animation-duration: 1.6s;
+    animation-delay: 0.2s;
 }
 
-.confetti-icon {
-    font-size: 1.5rem;
-    margin-right: 15px;
-    animation: wiggle 1s infinite ease-in-out;
+/* Enter animation */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translate(-50%, -20px); }
+    to   { opacity: 1; transform: translate(-50%, 0); }
 }
 
-.close-banner {
-    background: none;
-    border: none;
-    color: white;
-    font-size: 2rem;
-    position: absolute;
-    right: 20px;
-    cursor: pointer;
-    line-height: 1;
-}
-
-@keyframes slideDown {
-    from { transform: translateY(-100%); }
-    to { transform: translateY(0); }
-}
-
+/* Wiggle animation */
 @keyframes wiggle {
-    0%, 100% { transform: rotate(-10deg); }
-    50% { transform: rotate(10deg); }
+    0%, 100% { transform: rotate(-12deg); }
+    50% { transform: rotate(12deg); }
 }
 
 
@@ -466,7 +471,7 @@ html {
 
 .section-title span {
   color:#7a1f1f ;
-  font-weight: 700  
+  font-weight: 700
 }
 
 .section-title h2 {
@@ -631,22 +636,24 @@ html {
 
 .function-leads-grid {
   display: grid !important;
-  grid-template-columns: repeat(4, 1fr) !important; /* Force 4 columns */
+  grid-template-columns: repeat(4, 1fr) !important;
   gap: 20px !important;
   max-width: 850px !important;
   margin: 0 auto !important;
   padding: 25px 0 !important;
-  /* REMOVE or set justify-items to stretch for default behavior */
-  justify-items: stretch !important; 
+  justify-items: stretch !important;
 }
 
-/* Base card style within this grid */
 .function-leads-grid .employee-card {
-  /* Remove justify-self from the general card style if present */
-  /* justify-self: center !important; */ 
   width: 200px !important;
   max-width: none !important;
   box-sizing: border-box !important;
+}
+
+/* Center the last single card */
+.function-leads-grid .employee-card:last-child {
+  grid-column: 2 / span 2 !important;
+  justify-self: center !important;
 }
 
 
@@ -663,13 +670,13 @@ html {
   margin: 0 auto !important;
   padding: 25px 0 !important;
   /* REMOVE or set justify-items to stretch for default behavior */
-  justify-items: stretch !important; 
+  justify-items: stretch !important;
 }
 
 /* Base card style within this grid */
 .team-leads-grid .employee-card {
   /* Remove justify-self from the general card style if present */
-  /* justify-self: center !important; */ 
+  /* justify-self: center !important; */
   width: 200px !important;
   max-width: none !important;
   box-sizing: border-box !important;
@@ -766,6 +773,42 @@ html {
 
 
 
+.team-tooltip {
+    position: absolute;
+    background: #fff8f5;
+    border-left: 4px solid #8d153a;
+    padding: 12px 16px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    color: #3a3a3a;
+    display: none;
+    font-size: 13px;
+    max-width: 260px;
+    z-index: 9999;
+    animation: slideUp 0.18s ease-out;
+}
+
+.team-tooltip strong {
+    font-size: 15px;
+    color: #8d153a;
+    margin-bottom: 6px;
+    display: inline-block;
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -839,7 +882,7 @@ html {
 .employees .container .employee-card:nth-child(3):last-child {
   grid-column: 1 / -1;           /* Span both columns */
   justify-self: center;         /* Center the card horizontally */
-  
+
   /* Set an explicit width - Calculate based on your grid */
   /* (Container Max Width - Gap) / Number of Columns = Card Width */
   /* (850px - 30px) / 2 = 410px */
@@ -860,15 +903,15 @@ html {
   text-align: center;
   border: 1px solid #e0e0e0; /* Lighter border */
   /* Softer, more spread-out shadow */
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.07); 
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.07);
   /* Slower, smoother transition */
-  transition: transform 0.4s ease-out, box-shadow 0.4s ease-out; 
+  transition: transform 0.4s ease-out, box-shadow 0.4s ease-out;
 }
 
 .employee-card:hover {
   transform: translateY(-8px); /* Lift a bit more */
   /* More pronounced shadow on hover */
-  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12); 
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
 }
 
 .employee-card img {
@@ -1042,7 +1085,7 @@ html {
 
   border-radius: 0 !important; /* prevent circular clipping */
   object-fit: contain !important; /* no cropping */
-  display: inline-block !important; 
+  display: inline-block !important;
   padding-bottom: 10px;
   z-index: 1000;
   pointer-events: none;
@@ -1056,13 +1099,13 @@ html {
   width: 40px  !important;    /* resize freely */
   height: auto;
 
-  border-radius: 0 !important; 
+  border-radius: 0 !important;
   object-fit: contain !important;
   display: block !important;
 
   z-index: 500; /* below content, but above background */
   pointer-events: none;
-  
+
   transform: translateY(30%);
 }
 
@@ -1087,10 +1130,10 @@ html {
 
 /* Profile details */
 .modal-details {
-  padding-top: 70px;  
+  padding-top: 70px;
   flex: 1;
   position: relative;
-  text-align: justify  !important; 
+  text-align: justify  !important;
 }
 
 .modal-details h2 {
@@ -1135,7 +1178,7 @@ html {
   border-bottom-right-radius: 20px;
   font-size: 15px;
   box-shadow: 0 -3px 8px rgba(0,0,0,0.15);
-  align-self: flex-end; 
+  align-self: flex-end;
 }
 
 .modal-footer h3 {
@@ -1191,8 +1234,8 @@ html {
   /* This is the key property that creates the side-by-side layout! */
   display: flex;
   /* Optional: Adds some space between the sidebar and the cards */
-  gap: 30px; 
-  align-items: flex-start; 
+  gap: 30px;
+  align-items: flex-start;
   /* Optional: Ensures the layout has some padding from the screen edges */
   padding: 20px;
   max-width: 1400px; /* Or your preferred max width */
@@ -1202,7 +1245,7 @@ html {
 .employee-sidebar {
   /* Give the sidebar a fixed width and prevent it from shrinking */
   flex-shrink: 0;
-  width: 250px; 
+  width: 250px;
   position: sticky;
   top: 20px; /* The distance from the top where it will "stick" when you scroll */
   align-self: flex-start; /* Crucial for making sticky work inside a flex container */
@@ -1210,7 +1253,7 @@ html {
 
 .employee-grid-container {
   /* This makes the main content area take up all the remaining available space */
-  flex-grow: 1; 
+  flex-grow: 1;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   /* If you have multiple cards, this will arrange them in a responsive grid */
   display: grid;
@@ -1338,7 +1381,7 @@ html {
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
     overflow: hidden; /* Ensures the child elements conform to the border-radius */
     display: flex;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;    
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
     flex-direction: column;
     box-sizing: border-box !important;
 }
@@ -1371,25 +1414,20 @@ html {
   height: 90px;
   border-radius: 50%;
   object-fit: cover;
+  object-position: top center;
 }
 
 /* Badge styling — positions the badge near the profile picture */
 .experience-badge {
   position: absolute;
-  width: 110px;
-  height: 80px;
+  width: 106px;
+  height: 70px;
   border-radius: 50%;
   bottom: 25px;
   right: 10px;
   transform: translateY(15%); /* fine-tune placement */
   mix-blend-mode: multiply;
 }
-
-
-
-
-
-
 
 
 
@@ -1685,9 +1723,10 @@ html {
     width: 160px; height: 160px;
     border-radius: 50%;
     object-fit: cover;
+    object-position: top center;
     border: 4px solid white;
     box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-    margin-top: 10px;
+    margin-top: 30px;
 }
 
 #profileDetailModal .profile-detail-left-bottom {
@@ -1696,15 +1735,18 @@ html {
     padding: 20px;
     text-align: center !important;
     box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+
     margin-top: auto;
     width: 100%;
     max-width: 200px;
+
+    /* ⭐ SCROLLING FIX ⭐ */
+    max-height: 280px;
+    overflow-y: auto;
+
     box-sizing: border-box;
     position: relative;
     margin-bottom: 20px;
-
-    max-height: 1100px; /* Or any height you prefer */
-
 }
 
 #profileDetailModal .profile-detail-laptop-icon {
@@ -1809,6 +1851,100 @@ html {
 
 
 
+/*
+
+
+@media (max-width: 1024px) {
+
+
+  .employee-profile-card {
+      flex: 0 0 calc(50% - 20px) !important;
+      margin: 10px;
+  }
+
+
+  .employee-sidebar {
+      display: flex !important;
+      flex-direction: row;
+      overflow-x: auto;
+      white-space: nowrap;
+      width: 100%;
+      padding: 10px 0;
+  }
+
+  .sidebar-list .list-item {
+      flex: 0 0 auto;
+      margin-right: 12px;
+  }
+
+  .org-chart-wrapper {
+      transform: scale(0.85);
+      transform-origin: top center;
+      overflow-x: scroll;
+  }
+} */
+
+/*
+@media (max-width: 768px) {
+
+  .hero-banner img {
+      height: 220px;
+      object-fit: cover;
+  }
+
+  .employee-profile-card {
+      flex: 0 0 100% !important;
+      margin: 10px 0;
+  }
+
+  .employee-sidebar {
+      display: flex !important;
+      flex-direction: row;
+      width: 100%;
+      overflow-x: auto;
+      white-space: nowrap;
+      background: #fafafa;
+      padding: 8px;
+      border-bottom: 1px solid #eee;
+  }
+
+  .sidebar-list .list-item {
+      flex: 0 0 auto;
+      font-size: 14px;
+      padding: 8px 12px;
+      border-radius: 8px;
+  }
+
+
+  .org-chart-wrapper {
+      transform: scale(0.7);
+      transform-origin: top center;
+      overflow-x: scroll;
+      padding-bottom: 20px;
+  }
+
+  .org-node {
+      padding: 8px;
+      min-width: 110px;
+      font-size: 10px;
+  }
+
+
+  .modal-content {
+      width: 92% !important;
+      max-height: 90vh;
+      overflow-y: auto;
+  }
+
+
+  #stats-panel {
+      width: 100%;
+  }
+} */
+
+
+
+
 
 
 
@@ -1817,82 +1953,6 @@ html {
 
 
 /* --- Shrink-on-Scroll effect for DESKTOP ONLY --- */
-
-@media (min-width: 1025px) {
-
-  /* 1. Add transitions to the elements that will change size */
-  .main-header, .header-top, .nav-bar, .logo-wrap, .logo-wrap img, .header-title, .logo-bg {
-      transition: all 0.3s ease-in-out;
-  }
-
-  /* 2. Define the new, smaller styles for when the 'header-scrolled' class is active */
-  .main-header.header-scrolled {
-      height: 90px;
-      padding-top: 10px;
-      /* Optional: Add a subtle shadow when scrolled */
-      box-shadow: 0 2px 10px rgba(0,0,0,0.1); 
-  }
-
-  .main-header.header-scrolled .header-top {
-      height: 40px;
-  }
-
-  .main-header.header-scrolled .nav-bar {
-      height: 60px;
-      margin-top: 1px; /* Pull it up slightly */
-  }
-
-  .main-header.header-scrolled .logo-bg {
-      top: -75px; /* Pull background up */
-      left: 70px;
-      width: 235px; /* Make background smaller */
-  }
-
-  .main-header.header-scrolled .logo-wrap {
-      top: 0; /* Adjust logo's vertical position */
-  }
-
-  .main-header.header-scrolled .logo-wrap img {
-      width: 70px;  /* Make logo smaller */
-      height: 75px;
-      left: -17px;
-      top: -7px;
-  }
-
-  .main-header.header-scrolled .header-title {
-      font-size: 16px; /* Make title smaller */
-      line-height: 40px; /* Center it in the new, smaller brown bar */
-  }
-
-}
-
-
-
-
-
-
-
-/* --- NEW DETAILED ORG CHART STYLES --- */
-/* --- ORGANIZATION CHART STYLES --- */
-/* --- ORG CHART STYLES (Using HTML Background Images) --- */
-
-/* ... your existing .org-chart-wrapper and connector line styles ... */
-/* --- NEW DETAILED ORG CHART STYLES --- */
-.org-chart-wrapper {
-  background-color: #fcfcfc;
-  padding: 0px 10px;
-  font-family: 'Roboto', sans-serif;
-  overflow-x: scroll;
-  text-align: center;
-}
-
-
-
-.logo-school-connect {
-  height: 30px !important; /* Adjust this value as needed */
-}
-
-
 
 
 /* --- Styling for the "OTHER CODE PROGRAMS" node --- */
@@ -1934,7 +1994,7 @@ html {
   padding-top: 5px; /* Adjust vertical position of the text */
   line-height: 1.2; /* Allow text to wrap cleanly */
   white-space: normal;
-} 
+}
 .node-department.nptel::before {
   content: 'NPTEL';
   font-size: 13px; /* Smaller font to fit the new size */
@@ -2016,7 +2076,7 @@ html {
     padding: 10px 18px 10px 45px;
 
     border-radius: 30px;
-    border: 1.8px solid #d4d4d4;
+    border: 1.8px solid #8a2c2d;
     background: #ffffff;
     font-size: 15px;
 
@@ -2116,9 +2176,9 @@ html {
 .node-team-logo { border: none; box-shadow: none; background: transparent; }
 .node-team-logo img { height: 70px; width: auto; }
 
-.node-subteam, .node-function { border: 2px solid #99e2ff; color: #555; padding: 10px 15px; border-radius: 25px; flex-direction: row; }
+.node-subteam, .node-function { border: 2px solid #4bc2f1; color: #555; padding: 10px 15px; border-radius: 25px; flex-direction: row; }
 .node-subteam img, .node-function img { width: 16px; height: 16px; margin-right: 6px; }
-a.node-subteam:hover, a.node-function:hover { background: #99e2ff; color: white; }
+a.node-subteam:hover, a.node-function:hover { background: #4bc2f1; color: white; }
 
 .node-account-code { border: 3px solid #82d9a3; padding: 15px; border-radius: 20px 20px 50% 50%; }
 .node-account-code img { width: 40px; height: 40px; }
@@ -2193,7 +2253,7 @@ a.node-subteam:hover, a.node-function:hover { background: #99e2ff; color: white;
 /* For the LAST item, end the vertical line at the T-junction */
 .org-chart ul.vertical-list li:last-child::after {
   height: 35px;
-  width: 2px; 
+  width: 2px;
 }
 
 
@@ -2452,13 +2512,13 @@ a.node-subteam:hover, a.node-function:hover { background: #99e2ff; color: white;
   display: inline-block;
   margin: 0;
   padding-bottom: 8px; /* Reduced space for the accent line */
-  
+
   font-size: 1.6rem; /* Slightly smaller font */
   font-weight: 400;
   color: #3b2b26;
   text-transform: uppercase;
   letter-spacing: 1px;
-  
+
   background-color: transparent;
   border-radius: 0;
 }
@@ -2617,30 +2677,27 @@ section[id] {
 @media (max-width: 1180px) {
 
   .main-header {
-    padding-top: 20px; 
-  }
-  
-  /* --- Top Brown Bar --- */
-  .header-top {
-    height: 30px; /* Reduced height */
-    justify-content: flex-end; /* PUSHES THE TITLE TO THE RIGHT */
-    padding-right: 5px; /* Adds some space on the right edge */
-  
+    padding-top: 20px;
   }
 
-  /* --- Header Title (CODE Text) --- */
+  .header-top {
+    height: 30px;
+    justify-content: flex-end;
+    padding-right: 5px;
+
+  }
+
   .header-title {
     position: static;
     transform: none;
     margin: 0;
     line-height: normal;
-    font-size: 7px; /* Slightly smaller font */
-    z-index: 5;     
+    font-size: 7px;
+    z-index: 5;
   }
 
-  /* --- Logo and Background --- */
   .logo-bg {
-    width: 187px; /* Smaller background */
+    width: 187px;
     top: -60.5px;
     left: 8px;
     z-index:1;
@@ -2651,36 +2708,31 @@ section[id] {
     z-index:1;
   }
   .logo-wrap img {
-    width: 55px; /* Smaller logo */
+    width: 55px;
     height: 55px;
     z-index:1;
   }
 
-  /* --- Bottom Beige Bar --- */
   .nav-bar {
     height: auto;
-    margin-top: 0px; /* Adjust overlap */
-    padding: 15px 0; /* Reduced vertical padding */
+    margin-top: 0px;
+    padding: 15px 0;
     justify-content: right;
-    overflow-x: auto; /* ALLOWS HORIZONTAL SCROLLING FOR BUTTONS */
-    -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
-    position: relative; /* This is required for z-index to work */
-    z-index: 10;  
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    position: relative;
+    z-index: 10;
 
   }
-   /* 1. HIDE the original navigation list on mobile */
   .nav-list {
     display: none;
   }
-
-  /* 2. SHOW and style the hamburger button on mobile */
   .hamburger-btn {
     display: block;
-    margin-right: 15px; /* This makes it visible */
-    /* You might need to add base styles for .hamburger-btn outside the media query */
+    margin-right: 15px;
   }
 
-  /* --- Hero Banner --- */
+
   .hero-banner {
     border-radius: 12px;
   }
@@ -2688,9 +2740,9 @@ section[id] {
     border-radius: 12px;
   }
 
-  /* --- About Section --- */
+
   .about-wrapper {
-    flex-direction: column; /* Stack the elements vertically */
+    flex-direction: column;
     align-items: center;
     gap: 20px;
   }
@@ -2700,40 +2752,937 @@ section[id] {
   }
   .about-image {
     margin-left: 0;
-    margin-top: -30px; /* Adjust vertical overlap */
+    margin-top: -30px;
   }
   .about-image img {
-    width: 90vw; /* Make image responsive to screen width */
+    width: 90vw;
     max-width: 350px;
   }
   .about-text {
     margin-left: 0;
-    margin-top: -60px; /* Adjust vertical overlap */
+    margin-top: -60px;
     width: 90%;
     max-width: 450px;
   }
 
-  /* --- Coordinator Employee Section --- */
+
   .employees .container {
-    grid-template-columns: 1fr; /* Force cards into a single column */
+    grid-template-columns: 1fr;
   }
 
-  /* --- Main Team Layout Section --- */
   .team-layout-container {
-    flex-direction: column; /* Stack sidebar and grid vertically */
+    flex-direction: column;
     height: auto;
     width: 100%;
     padding: 10px;
     box-sizing: border-box;
   }
-  .employee-sidebar {
-    display: none; /* Hide the sidebar on mobile to show all employees */
-  }
-  .employee-grid-container {
-    width: 10
-  }
   .team-filter-bar-mobile {
     display: block;
   }
 
-}  
+}
+
+/* ===========================
+   MOBILE FIX FOR LEADERSHIP
+   =========================== */
+@media (max-width: 768px) {
+
+    /* Fix the heading alignment */
+    #coordinator.section-title {
+        text-align: center !important;
+        padding: 10px 0 !important;
+        margin: 0 auto !important;
+        width: 100% !important;
+    }
+
+    #coordinator.section-title h2 {
+        font-size: 22px !important;
+        letter-spacing: 1px;
+        margin: 0;
+        padding: 15px 0;
+        width: 100%;
+    }
+
+    /* Make highlight text (LEADERSHIP) stay on same line */
+    #coordinator.section-title .highlight {
+        display: inline-block;
+        font-size: 22px !important;
+    }
+
+    /* Fix the main employee grid */
+    .employees .container {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 25px !important;
+        padding: 0 15px !important;
+        width: 100% !important;
+        box-sizing: border-box;
+    }
+
+    /* Fix card width + center it */
+    .employee-card {
+        width: 100% !important;
+        max-width: 330px !important;
+        margin: 0 auto !important;
+        text-align: center !important;
+        padding: 20px 15px !important;
+    }
+
+    /* Fix profile images */
+    .employee-card img {
+        max-width: 140px !important;
+        height: auto !important;
+        margin: 0 auto 10px auto !important;
+        display: block;
+    }
+
+    /* Fix accordion employee cards */
+    .bs-coordinators-grid {
+        grid-template-columns: 1fr !important;
+        gap: 25px !important;
+        padding: 0 15px !important;
+    }
+}
+
+
+/* header shrink */
+
+@media (min-width: 1025px) {
+
+  .main-header, .header-top, .nav-bar, .logo-wrap, .logo-wrap img, .header-title, .logo-bg {
+      transition: all 0.3s ease-in-out;
+  }
+
+
+  .main-header.header-scrolled {
+      height: 90px;
+      padding-top: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  }
+
+  .main-header.header-scrolled .header-top {
+      height: 40px;
+  }
+
+  .main-header.header-scrolled .nav-bar {
+      height: 60px;
+      margin-top: 1px;
+  }
+
+  .main-header.header-scrolled .logo-bg {
+      top: -75px;
+      left: 70px;
+      width: 235px;
+  }
+
+  .main-header.header-scrolled .logo-wrap {
+      top: 0;
+  }
+
+  .main-header.header-scrolled .logo-wrap img {
+      width: 70px;
+      height: 75px;
+      left: -17px;
+      top: -7px;
+  }
+
+  .main-header.header-scrolled .header-title {
+      font-size: 16px;
+      line-height: 40px;
+  }
+
+}
+
+
+
+
+
+
+
+/* --- NEW DETAILED ORG CHART STYLES --- */
+/* --- ORGANIZATION CHART STYLES --- */
+/* --- ORG CHART STYLES (Using HTML Background Images) --- */
+
+/* ... your existing .org-chart-wrapper and connector line styles ... */
+/* --- NEW DETAILED ORG CHART STYLES --- */
+.org-chart-wrapper {
+  background-color: #fcfcfc;
+  padding: 0px 10px;
+  font-family: 'Roboto', sans-serif;
+  overflow-x: scroll;
+  text-align: center;
+}
+
+
+
+.logo-school-connect {
+  height: 30px !important; /* Adjust this value as needed */
+}
+
+
+
+
+/* ===============================
+   HIDE SIDEBAR ON MOBILE / TABLET
+   =============================== */
+@media (max-width: 992px) {
+
+  /* Hide the sidebar completely */
+  .employee-sidebar {
+    display: none !important;
+  }
+
+  /* Let the grid take full width */
+  .employee-grid-container {
+    width: 100%;
+  }
+
+  /* Stack layout cleanly */
+  .team-layout-container {
+    padding: 10px;
+  }
+
+  .org-chart-wrapper::before {
+    content: "Tap a team to filter employees";
+    display: block;
+    text-align: center;
+    font-size: 14px;
+    color: #7a2017;
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* Responsiveeee */
+
+
+
+
+
+
+/* ============================================
+   MOBILE FIXES FOR CODE EMPLOYEE PAGE
+   ============================================ */
+
+/* ===========================
+   1. PROFILE DETAIL MODAL FIX
+   =========================== */
+
+@media (max-width: 768px) {
+
+    /* Make modal full-width and scrollable on mobile */
+    #profileDetailModal .profile-detail-modal-content {
+        width: 95% !important;
+        max-width: 95% !important;
+        max-height: 90vh !important;
+        flex-direction: column !important;
+        overflow-y: auto !important;
+    }
+
+    /* Stack the left and right panels vertically */
+    #profileDetailModal .profile-detail-inner-layout {
+        flex-direction: column !important;
+    }
+
+    /* Left panel takes full width */
+    #profileDetailModal .profile-detail-left-panel {
+        flex: 0 0 auto !important;
+        width: 100% !important;
+        padding: 20px 15px !important;
+    }
+
+    /* Profile image smaller on mobile */
+    #profileDetailModal .profile-detail-profile-img {
+        width: 120px !important;
+        height: 120px !important;
+        margin-top: 15px !important;
+    }
+
+    /* Laptop icon repositioning */
+    #profileDetailModal .profile-detail-laptop-icon {
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+        width: 40px !important;
+    }
+
+    /* Left bottom section adjustments */
+    #profileDetailModal .profile-detail-left-bottom {
+        max-width: 100% !important;
+        max-height: none !important;
+        margin-bottom: 0 !important;
+    }
+
+    /* Right panel full width */
+    #profileDetailModal .profile-detail-right-panel {
+        width: 100% !important;
+        padding: 20px 15px !important;
+    }
+
+    /* Right panel header adjustments */
+    #profileDetailModal .profile-detail-right-name {
+        font-size: 1.4rem !important;
+    }
+
+    #profileDetailModal .profile-detail-right-title {
+        font-size: 1.1rem !important;
+    }
+
+    /* Stars icon smaller */
+    #profileDetailModal .profile-detail-stars-notes-icon {
+        width: 60px !important;
+        top: -5px !important;
+        right: 5px !important;
+    }
+
+    /* Body text adjustments */
+    #profileDetailModal .profile-detail-right-body {
+        margin-top: 20px !important;
+        padding-right: 5px !important;
+    }
+
+    #profileDetailModal .profile-detail-about-you-header {
+        font-size: 1rem !important;
+    }
+
+    #profileDetailModal .profile-detail-right-desc {
+        font-size: 0.9rem !important;
+        line-height: 1.5 !important;
+    }
+
+    /* Close button positioning */
+    #profileDetailModal .profile-detail-modal-close {
+        top: 10px !important;
+        right: 10px !important;
+        width: 32px !important;
+        height: 32px !important;
+        font-size: 22px !important;
+    }
+}
+
+
+/* ===========================
+   2. EMPLOYEE PROFILE CARDS FIX
+   =========================== */
+
+@media (max-width: 768px) {
+
+    /* Grid container adjustments */
+    .employee-grid-container {
+        grid-template-columns: 1fr !important;
+        gap: 20px !important;
+        padding: 0 10px !important;
+    }
+
+    /* Card adjustments */
+    .employee-profile-card {
+        max-width: 100% !important;
+        margin: 0 auto !important;
+    }
+
+    /* Top section layout */
+    .card-top-section {
+        flex-direction: column !important;
+        align-items: center !important;
+        text-align: center !important;
+        padding: 20px 15px !important;
+    }
+
+    /* Profile image wrapper */
+    .profile-image-wrapper {
+        margin-bottom: 15px !important;
+    }
+
+    .profile-image {
+        width: 100px !important;
+        height: 100px !important;
+    }
+
+    /* Experience badge repositioning */
+    .experience-badge {
+        bottom: 0 !important;
+        right: -10px !important;
+        width: 90px !important;
+        height: 60px !important;
+    }
+
+    /* Profile info centered */
+    .profile-info {
+        margin-left: 0 !important;
+        text-align: center !important;
+    }
+
+    .employee-name {
+        font-size: 1.3rem !important;
+    }
+
+    .employee-title {
+        font-size: 0.95rem !important;
+    }
+
+    /* Divider centered */
+    .info-divider {
+        margin: 12px auto !important;
+        width: 50% !important;
+    }
+
+    /* View profile link */
+    .view-profile-link {
+        justify-content: center !important;
+        font-size: 0.9rem !important;
+    }
+
+    /* Bottom section */
+    .card-bottom-section {
+        justify-content: center !important;
+        padding: 0 15px !important;
+        height: 35px !important;
+    }
+}
+
+
+/* ===========================
+   3. COORDINATOR CARDS FIX
+   =========================== */
+
+@media (max-width: 768px) {
+
+    /* All coordinator grids single column */
+    .bs-coordinators-grid,
+    .nptel-coordinators-grid,
+    .function-leads-grid,
+    .team-leads-grid,
+    .wmt-coordinators-grid {
+        grid-template-columns: 1fr !important;
+        gap: 20px !important;
+        max-width: 100% !important;
+        padding: 15px 10px !important;
+    }
+
+    /* Reset all special grid positioning */
+    .bs-coordinators-grid .employee-card,
+    .nptel-coordinators-grid .employee-card,
+    .function-leads-grid .employee-card,
+    .team-leads-grid .employee-card,
+    .wmt-coordinators-grid .employee-card {
+        grid-column: 1 !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        justify-self: center !important;
+    }
+
+    /* Reset specific child selectors */
+    .bs-coordinators-grid .employee-card:last-child,
+    .nptel-coordinators-grid .employee-card:first-child,
+    .function-leads-grid .employee-card:last-child,
+    .team-leads-grid .employee-card:first-child,
+    .team-leads-grid .employee-card:nth-child(10),
+    .team-leads-grid .employee-card:nth-child(11),
+    .team-leads-grid .employee-card:nth-child(12),
+    .wmt-coordinators-grid .employee-card:nth-child(n) {
+        grid-column: 1 !important;
+        grid-row: auto !important;
+        max-width: 100% !important;
+    }
+}
+
+
+/* ===========================
+   4. ACCORDION IMPROVEMENTS
+   =========================== */
+
+@media (max-width: 768px) {
+
+    .leadership-accordion {
+        margin: 20px 10px !important;
+    }
+
+    .accordion-header {
+        padding: 15px 15px !important;
+        font-size: 1rem !important;
+    }
+
+    .accordion-content .container {
+        grid-template-columns: 1fr !important;
+        gap: 15px !important;
+        padding: 20px 10px !important;
+    }
+}
+
+
+/* ===========================
+   5. EMPLOYEE LAYOUT FIX
+   =========================== */
+
+@media (max-width: 992px) {
+
+    .employee-layout {
+        padding: 20px 10px !important;
+    }
+
+    .team-layout-container {
+        gap: 15px !important;
+    }
+}
+
+
+/* ===========================
+   6. CONTACT SECTION FIX
+   =========================== */
+
+@media (max-width: 768px) {
+
+    .contact-container {
+        flex-direction: column !important;
+        gap: 15px !important;
+        padding: 0 10px !important;
+    }
+
+    .contact-box {
+        width: 100% !important;
+        padding: 15px !important;
+    }
+
+    .contact-box img.icon {
+        width: 24px !important;
+        height: 24px !important;
+    }
+}
+
+
+/* ===========================
+   7. MODAL NAME WITH BADGE FIX
+   =========================== */
+
+@media (max-width: 768px) {
+
+    .profile-modal-name-wrapper {
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 5px !important;
+    }
+
+    .profile-modal-badge {
+        width: 80px !important;
+        height: 70px !important;
+        margin-left: 0 !important;
+        margin-top: -5px !important;
+    }
+}
+
+
+/* ===========================
+   8. TEAM DISPLAY HEADER FIX
+   =========================== */
+
+@media (max-width: 768px) {
+
+    .team-display-header {
+        position: relative !important;
+        padding: 0 10px !important;
+    }
+
+    .team-display-header .employee-searchbar {
+        position: static !important;
+        transform: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 15px auto 0 auto !important;
+        display: block !important;
+    }
+
+    .current-team-display {
+        padding: 10px 0 15px 0 !important;
+    }
+
+    #team-name-heading {
+        font-size: 1.3rem !important;
+        padding-bottom: 6px !important;
+    }
+}
+
+
+/* ===========================
+   9. CELEBRATION BANNER FIX
+   =========================== */
+
+@media (max-width: 768px) {
+
+    .celebration-banner {
+        padding: 8px 15px !important;
+        border-radius: 30px !important;
+        gap: 8px !important;
+        top: 25% !important;
+    }
+
+    .celebration-text {
+        font-size: 0.85rem !important;
+    }
+
+    .confetti-icon,
+    .cake-icon {
+        font-size: 1.1rem !important;
+    }
+}
+
+
+/* ===========================
+   10. PROGRAM STATS FIX
+   =========================== */
+
+@media (max-width: 768px) {
+
+    .program-stats-section {
+        padding: 40px 10px !important;
+    }
+
+    .stats-panel {
+        padding: 25px 20px !important;
+        margin: 0 10px !important;
+    }
+
+    .stats-horizontal {
+        flex-direction: column !important;
+        gap: 15px !important;
+    }
+
+    .stat-box {
+        padding: 40px 20px !important;
+    }
+
+    .stat-box h4 {
+        font-size: 1.1rem !important;
+    }
+
+    .stat-box p {
+        font-size: 1.6rem !important;
+    }
+
+    .stats-card h3 {
+        font-size: 1.4rem !important;
+    }
+
+    .stats-close-btn {
+        top: 10px !important;
+        right: 10px !important;
+        width: 30px !important;
+        height: 30px !important;
+        font-size: 1.3rem !important;
+    }
+}
+
+
+/* ===========================
+   11. GENERAL MOBILE TWEAKS
+   =========================== */
+
+@media (max-width: 768px) {
+
+    /* Ensure proper box-sizing */
+    * {
+        box-sizing: border-box !important;
+    }
+
+    /* Prevent horizontal scroll */
+    body {
+        overflow-x: hidden !important;
+    }
+
+    /* Adjust section padding */
+    .employees {
+        padding: 40px 10px !important;
+    }
+
+    /* Section titles */
+    .section-title {
+        padding: 15px 10px !important;
+        margin-top: 30px !important;
+    }
+
+    .section-title h2 {
+        font-size: 1.5rem !important;
+        padding: 8px 15px !important;
+    }
+
+    /* Modal overlays */
+    .modal {
+        padding: 10px !important;
+    }
+
+    /* Team filter bar scrolling */
+    .team-filter-bar-mobile {
+        -webkit-overflow-scrolling: touch !important;
+    }
+
+    .filter-list {
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+    }
+
+    .filter-item {
+        font-size: 13px !important;
+        padding: 6px 12px !important;
+    }
+}
+
+
+/* ===========================
+   12. LANDSCAPE MODE FIX
+   =========================== */
+
+@media (max-width: 768px) and (orientation: landscape) {
+
+    #profileDetailModal .profile-detail-modal-content {
+        max-height: 85vh !important;
+    }
+
+    #profileDetailModal .profile-detail-left-panel {
+        padding: 15px 10px !important;
+    }
+
+    #profileDetailModal .profile-detail-profile-img {
+        width: 100px !important;
+        height: 100px !important;
+    }
+
+    #profileDetailModal .profile-detail-right-panel {
+        padding: 15px 10px !important;
+    }
+}
+
+
+/* ===========================
+   13. TOOLTIP FIX
+   =========================== */
+
+@media (max-width: 768px) {
+
+    .team-tooltip {
+        max-width: 200px !important;
+        font-size: 12px !important;
+        padding: 10px 12px !important;
+    }
+
+    .team-tooltip strong {
+        font-size: 13px !important;
+    }
+}
+
+
+/* ===========================
+   14. VERY SMALL SCREENS
+   =========================== */
+
+@media (max-width: 480px) {
+
+    .employee-profile-card {
+        border-radius: 10px !important;
+    }
+
+    .card-top-section {
+        padding: 15px 10px !important;
+    }
+
+    .employee-name {
+        font-size: 1.2rem !important;
+    }
+
+    .employee-title {
+        font-size: 0.9rem !important;
+    }
+
+    #profileDetailModal .profile-detail-modal-content {
+        width: 98% !important;
+        border-radius: 15px !important;
+    }
+
+    #profileDetailModal .profile-detail-right-name {
+        font-size: 1.2rem !important;
+    }
+
+    #profileDetailModal .profile-detail-right-title {
+        font-size: 1rem !important;
+    }
+
+    .stat-box {
+        padding: 30px 15px !important;
+    }
+
+    .stat-box p {
+        font-size: 1.4rem !important;
+    }
+}
+
+
+
+/* ============================================
+   MOBILE FIX FOR MODALS
+   ============================================ */
+
+@media (max-width: 768px) {
+
+  /* Fix Coordinator Modal (#employeeModal) */
+  #employeeModal.modal {
+    padding: 10px !important;
+  }
+
+  #employeeModal .modal-content {
+    width: 95vw !important;
+    max-width: 95vw !important;
+    height: auto !important;
+    max-height: 85vh !important;
+    padding: 20px 15px !important;
+    overflow-y: auto !important;
+    flex-direction: column !important;
+  }
+
+  #employeeModal .modal-body {
+    flex-direction: column !important;
+  }
+
+  #employeeModal .profile-container {
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center;
+  }
+
+  #employeeModal .profile-img img,
+  #employeeModal #modalImage {
+    width: 120px !important;
+    height: 120px !important;
+    margin: 0 auto 15px auto !important;
+  }
+
+  #employeeModal .profile-text {
+    padding-top: 20px !important;
+    text-align: left !important;
+  }
+
+  #employeeModal .profile-text h2 {
+    font-size: 1.2rem !important;
+  }
+
+  #employeeModal .profile-text .role {
+    font-size: 0.9rem !important;
+  }
+
+  #employeeModal .profile-text p {
+    font-size: 0.85rem !important;
+  }
+
+  /* Hide decorative images on mobile */
+  #employeeModal .quote-img,
+  #employeeModal .grey-quote-img,
+  #employeeModal .arrow-img {
+    display: none !important;
+  }
+
+  /* Fix modal footer */
+  #employeeModal .modal-footer {
+    position: relative !important;
+    bottom: auto !important;
+    margin-top: 20px;
+    border-radius: 12px !important;
+    width: 100%;
+  }
+
+  /* Fix Team Member Modal (#profileDetailModal) */
+  #profileDetailModal.profile-detail-modal {
+    padding: 10px !important;
+  }
+
+  #profileDetailModal .profile-detail-modal-content {
+    width: 95vw !important;
+    max-width: 95vw !important;
+    height: auto !important;
+    max-height: 90vh !important;
+    flex-direction: column !important;
+    border-radius: 20px !important;
+    overflow-y: auto !important;
+  }
+
+  #profileDetailModal .profile-detail-inner-layout {
+    flex-direction: column !important;
+  }
+
+  #profileDetailModal .profile-detail-left-panel {
+    flex: none !important;
+    width: 100% !important;
+    padding: 25px 20px !important;
+  }
+
+  #profileDetailModal .profile-detail-profile-img {
+    width: 130px !important;
+    height: 130px !important;
+    margin-top: 10px !important;
+  }
+
+  #profileDetailModal .profile-detail-left-bottom {
+    max-width: 100% !important;
+    max-height: 200px !important;
+    margin-top: 20px !important;
+  }
+
+  #profileDetailModal .profile-detail-laptop-icon {
+    left: 50% !important;
+    top: -8px !important;
+    width: 45px !important;
+  }
+
+  #profileDetailModal .profile-detail-right-panel {
+    padding: 20px !important;
+  }
+
+  #profileDetailModal .profile-detail-right-name {
+    font-size: 1.3rem !important;
+  }
+
+  #profileDetailModal .profile-detail-right-title {
+    font-size: 1rem !important;
+  }
+
+  #profileDetailModal .profile-detail-stars-notes-icon {
+    width: 60px !important;
+    top: -5px !important;
+  }
+
+  #profileDetailModal .profile-detail-about-you-header {
+    font-size: 1rem !important;
+  }
+
+  #profileDetailModal .profile-detail-right-desc {
+    font-size: 0.85rem !important;
+  }
+
+  /* Badge styling in modal */
+  .profile-modal-badge {
+    width: 90px !important;
+    height: 75px !important;
+  }
+
+  /* Close buttons */
+  .modal-close,
+  .profile-detail-modal-close {
+    top: 10px !important;
+    right: 10px !important;
+    width: 32px !important;
+    height: 32px !important;
+    font-size: 24px !important;
+  }
+}
+
+
+
+

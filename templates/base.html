@@ -4,93 +4,219 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link  rel="stylesheet" href="{{ url_for('static', filename='../static/style.css') }}">
+  <script src="https://cdn.tailwindcss.com"></script>
   <title>CODE Employee Page</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <!-- Keep original CSS ONLY for the header section -->
+  <style>
+    /* ---- GLOBAL ---- */
+    * { font-family: 'Roboto', sans-serif !important; }
+    body { font-family: 'Roboto', sans-serif; overflow-x: hidden; }
+    html { scroll-behavior: smooth; }
+    img { content-visibility: visible !important; }
+
+
+    .hamburger-btn {
+      display: none; width: 24px; height: 18px;
+      background: transparent; border: none; cursor: pointer; padding: 0;
+      z-index: 2001 !important; position: relative !important;
+    }
+    .hamburger-btn span {
+      display: block; position: absolute; height: 3px; width: 100%;
+      background: #7a2017; border-radius: 3px; left: 0;
+    }
+    .hamburger-btn span:nth-child(1) { top: 0px; }
+    .hamburger-btn span:nth-child(2) { top: 8px; }
+    .hamburger-btn span:nth-child(3) { top: 16px; }
+
+
+
+    .profile-img {
+      flex-shrink: 0;
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      overflow: hidden;             /* clips photo inside the circle */
+      border: 4px solid #f0ece8;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+    }
+    .profile-img img {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+      object-position: top center !important;
+      border-radius: 50% !important;
+      display: block;
+    }
+
+    /* ---- Shrink on scroll (desktop only) ---- */
+    @media (min-width: 1025px) {
+      .main-header, .header-top, .nav-bar, .logo-wrap, .logo-wrap img, .header-title, .logo-bg {
+        transition: all 0.3s ease-in-out;
+      }
+      .main-header.header-scrolled { height: 90px; padding-top: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+      .main-header.header-scrolled .header-top { height: 40px; }
+      .main-header.header-scrolled .nav-bar { height: 60px; margin-top: 1px; }
+      .main-header.header-scrolled .logo-bg { top: -75px; left: 70px; width: 235px; }
+      .main-header.header-scrolled .logo-wrap { top: 0; }
+      .main-header.header-scrolled .logo-wrap img { width: 70px; height: 75px; left: -17px; top: -7px; }
+      .main-header.header-scrolled .header-title { font-size: 16px; line-height: 40px; }
+    }
+
+    @media (max-width: 1180px) {
+      .main-header { padding-top: 20px; }
+      .header-top { height: 30px; justify-content: flex-end; padding-right: 5px; }
+      .header-title { position: static; transform: none; margin: 0; line-height: normal; font-size: 7px; z-index: 5; }
+      .logo-bg { width: 187px; top: -60.5px; left: 8px; z-index: 1; }
+      .logo-wrap { top: 56px; left: 66px; z-index: 1; }
+      .logo-wrap img { width: 55px; height: 55px; z-index: 1; }
+      .nav-bar { height: auto; margin-top: 0px; padding: 15px 0; justify-content: right; overflow-x: auto; -webkit-overflow-scrolling: touch; position: relative; z-index: 10; }
+      .nav-list { display: none; }
+      .hamburger-btn { display: block; margin-right: 15px; }
+    }
+
+
+    /* ===== BANNER CAROUSEL ===== */
+    .banner-carousel .slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1s ease-in-out; }
+    .banner-carousel .slide.active { opacity: 1; }
+    .banner-carousel img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    @keyframes slideFade {
+      0% { opacity: 0; transform: translateX(20%); }
+      5%, 30% { opacity: 1; transform: translateX(0); }
+      35%, 100% { opacity: 0; transform: translateX(-20%); }
+    }
+    .banner-carousel .slide { animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+    .banner-carousel .slide:nth-child(1) { animation: slideFade 9s infinite; animation-delay: 0s; }
+    .banner-carousel .slide:nth-child(2) { animation: slideFade 9s infinite; animation-delay: 3s; }
+    .banner-carousel .slide:nth-child(3) { animation: slideFade 9s infinite; animation-delay: 6s; }
+    @keyframes dotCycle {
+      0%, 5%, 25% { background: white; transform: scale(1.3); }
+      30%, 100% { background: rgba(255,255,255,0.5); transform: scale(1); }
+    }
+    .carousel-dots .dot { width: 12px; height: 12px; border-radius: 50%; background: rgba(255,255,255,0.5); animation: dotCycle 9s infinite; }
+    .carousel-dots .dot:nth-child(1) { animation-delay: 0s; }
+    .carousel-dots .dot:nth-child(2) { animation-delay: 3s; }
+    .carousel-dots .dot:nth-child(3) { animation-delay: 6s; }
+
+    /* ===== ANNIVERSARY BANNER ===== */
+    @keyframes fadeInUp { from { opacity: 0; transform: translate(-50%, -20px); } to { opacity: 1; transform: translate(-50%, 0); } }
+    @keyframes wiggle { 0%, 100% { transform: rotate(-12deg); } 50% { transform: rotate(12deg); } }
+    .celebration-banner { animation: fadeInUp 0.6s ease-out; }
+    .confetti-icon, .cake-icon { animation: wiggle 1.3s infinite ease-in-out; }
+    .cake-icon { animation-duration: 1.6s; animation-delay: 0.2s; }
+
+    /* ===== STATS SECTION ===== */
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes cardSlideIn { from { opacity: 0; transform: scale(0.96) translateY(10px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+    .stats-card { display: none; }
+    .stats-card.is-visible { display: block; animation: cardSlideIn 0.6s ease forwards; }
+    .stats-panel.has-selection .stats-placeholder { display: none; }
+
+    /* ===== EXPERIENCE BADGE ===== */
+    .experience-badge { position: absolute; width: 106px; height: 70px; border-radius: 50%; bottom: 25px; right: 10px; transform: translateY(15%); mix-blend-mode: multiply; }
+    .profile-modal-badge { width: 113px; height: 93px; object-fit: contain; margin-left: 0; mix-blend-mode: multiply; }
+
+    /* ===== TOOLTIP ===== */
+    @keyframes slideUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    #team-tooltip { position: absolute; background: #fff8f5; border-left: 4px solid #8d153a; padding: 12px 16px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.15); color: #3a3a3a; display: none; font-size: 13px; max-width: 260px; z-index: 9999; animation: slideUp 0.18s ease-out; }
+    #team-tooltip strong { font-size: 15px; color: #8d153a; margin-bottom: 6px; display: inline-block; }
+
+    /* ===== MOBILE NAV PANEL ===== */
+    .mobile-nav-panel { position: fixed; top: 0; right: 0; width: 280px; height: 100%; background: #ffffff; box-shadow: -2px 0 10px rgba(0,0,0,0.2); z-index: 2000; transform: translateX(100%); transition: transform 0.3s ease-in-out; padding: 20px; box-sizing: border-box; }
+    .mobile-nav-panel.open { transform: translateX(0); }
+    .page-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1999; }
+    .page-overlay.active { display: block; }
+
+    /* ===== SCROLL MARGIN ===== */
+    section[id] { scroll-margin-top: 90px; }
+    #team-section { scroll-margin-top: 227px; }
+
+    /* ===== MODAL OVERLAY ===== */
+    .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); }
+    .modal.open { display: flex; justify-content: center; align-items: center; }
+    #profileDetailModal.profile-detail-modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); justify-content: center; align-items: center; }
+    #profileDetailModal.profile-detail-modal.open { display: flex; }
+
+    /* ===== ABOUT IMAGE HOVER ===== */
+    .about-image { border-radius: 20px; overflow: hidden; }
+    .about-image img { transition: transform 0.4s ease-out; }
+    .about-image:hover img { transform: scale(1.03); }
+
+    /* ===== RESPONSIVE: hide sidebar on mobile ===== */
+    @media (max-width: 992px) {
+      .employee-sidebar { display: none !important; }
+      .employee-grid-container { width: 100%; }
+    }
+    @media (max-width: 768px) {
+      body { font-size: 16px; }
+      section[id] { scroll-margin-top: 120px !important; }
+      #team-section { scroll-margin-top: 140px !important; }
+    }
+
+    /* Force social icons horizontal even with Tailwind loaded */
+    .social-icons {
+      display: flex !important;
+      justify-content: center !important;
+      align-items: center !important;
+      gap: 14px !important;
+    }
+
+    .social-icons a {
+      display: inline-flex !important;
+    }
+
+    .social-icons img {
+      display: block !important;
+    }
+  </style>
 </head>
-<body>
+<body class="bg-gray-100">
 
-
+  <!-- Mobile nav panel (kept as original) -->
   <nav id="mobile-nav-panel" class="mobile-nav-panel">
-    <div class="panel-header">
-      <button id="mobile-nav-close-btn" class="close-btn" aria-label="Close menu">&times;</button>
+    <div class="panel-header flex justify-end border-b border-gray-200 pb-4">
+      <button id="mobile-nav-close-btn" class="close-btn text-4xl text-gray-500 bg-transparent border-none cursor-pointer" aria-label="Close menu">&times;</button>
     </div>
-    <ul class="panel-nav-list">
-      <li><a href="#home">HOME</a></li>
-      <li><a href="#about">ABOUT US</a></li>
-      <li><a href="#coordinator">LEADERSHIP</a></li>
-      <li><a href="#contact">CONTACT</a></li>
+    <ul class="list-none p-5 m-0 mt-2">
+      <li class="border-b border-gray-100"><a href="#home" class="block py-4 no-underline text-gray-800 text-lg font-medium">HOME</a></li>
+      <li class="border-b border-gray-100"><a href="#about" class="block py-4 no-underline text-gray-800 text-lg font-medium">ABOUT US</a></li>
+      <li class="border-b border-gray-100"><a href="#coordinator" class="block py-4 no-underline text-gray-800 text-lg font-medium">LEADERSHIP</a></li>
+      <li class="border-b border-gray-100"><a href="#contact" class="block py-4 no-underline text-gray-800 text-lg font-medium">CONTACT</a></li>
     </ul>
   </nav>
-
   <div id="page-overlay" class="page-overlay"></div>
 
-
-
-<header class="main-header">
-  <div class="header-top">
-    <!-- Background wave image -->
-    <div class="logo-bg">
-      <img src="static/images/logo-bg.png" alt="Background Wave">
+  <!-- HEADER: KEPT EXACTLY AS ORIGINAL -->
+  <header class="main-header">
+    <div class="header-top">
+      <div class="logo-bg">
+        <img src="{{ url_for('static', filename='images/logo-bg.png') }}" loading="eager" fetchpriority="high" alt="Background Wave">
+      </div>
+      <div class="logo-wrap">
+        <img src="{{ url_for('static', filename='images/logo.png') }}" loading="eager" fetchpriority="high" alt="Logo">
+      </div>
+      <div class="header-title">
+        Centre for Outreach and Digital Education (CODE), IIT Madras
+      </div>
     </div>
-
-    <!-- Logo on top -->
-    <div class="logo-wrap">
-      <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo">
-    </div>
-
-    <!-- Title text on the right -->
-    <div class="header-title">
-      Centre for Outreach and Digital Education (CODE), IIT Madras
-    </div>
-  </div>
-
     <nav class="nav-bar">
       <ul class="nav-list">
         <li class="hide-on-mobile"><a href="#home">HOME</a></li>
         <li><a href="#about">ABOUT US</a></li>
         <li><a href="#coordinator">LEADERSHIP</a></li>
         <li><a href="#orgchartwrapper">CODE STRUCTURE</a></li>
-        <li><a href="#codeteam">EMPLOYEES</a></li>        
+        <li><a href="#codeteam">EMPLOYEES</a></li>
         <li><a href="#contact">CONTACT</a></li>
       </ul>
-
       <button id="hamburger-btn" class="hamburger-btn" aria-label="Open menu">
-          <span></span>
-          <span></span>
-          <span></span>
+        <span></span><span></span><span></span>
       </button>
     </nav>
   </header>
-
-
-
-
-{% if celebrants %}
-<div id="anniversary-banner" class="celebration-banner">
-    <div class="confetti-icon">🎉</div>
-    <div class="celebration-content">
-        {% for person in celebrants %}
-        <p>
-            On this day, <strong>{{ person['fullName'] }}</strong> completes 
-            <span class="years-badge">
-                {{ person['new_years_count'] }} 
-                {% if person['new_years_count'] == 1 %}year{% else %}years{% endif %}
-            </span> 
-            at CODE! 🎂
-        </p>
-        {% endfor %}
-    </div>
-    <button class="close-banner" onclick="document.getElementById('anniversary-banner').style.display='none'">&times;</button>
-</div>
-
-<style>
-    body { margin-top: 60px; } 
-</style>
-{% endif %}
-
 
   <main>
     {% block content %}{% endblock %}
   </main>
 
+</body>
 </html>
