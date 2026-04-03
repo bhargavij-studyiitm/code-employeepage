@@ -156,7 +156,7 @@ def login_required(f):
     @wraps(f)
     def decorated_function(*args, **kwargs):
         if 'user_email' not in session:
-            flash('Please log in to access the employee directory.', 'warning')
+            flash('Please log in to access the employee page.', 'warning')
             return redirect(url_for('login'))
         
         # Double-check email is still allowed
@@ -341,7 +341,7 @@ def logout():
 @app.route("/employee/")
 @login_required
 def home():
-    """Main employee directory page - now protected by OAuth"""
+    """Main employee  page - now protected by OAuth"""
     employees_unsorted = get_employee_data()
 
     employees = sorted(
@@ -393,7 +393,7 @@ def home():
 if __name__ == "__main__":
     # Print configuration on startup
     print("\n" + "="*60)
-    print("🚀 CODE Employee Directory - OAuth Protected")
+    print("🚀 CODE Employee page - OAuth Protected")
     print("="*60)
     print(f"Environment: {'PRODUCTION ⚡' if IS_PRODUCTION else 'DEVELOPMENT 🔧'}")
     print(f"Client ID: {app.config['GOOGLE_CLIENT_ID'][:30]}...")
