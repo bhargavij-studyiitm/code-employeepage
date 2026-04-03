@@ -89,7 +89,7 @@
       <div class="bg-white rounded-2xl p-6 text-center border border-gray-200 shadow-md transition-all duration-400 hover:-translate-y-2 hover:shadow-xl w-[calc(50%-16px)] max-md:w-full max-md:max-w-[350px]">
         <img src="{{ url_for('static', filename='images/bharathi.jpg') }}" alt="Bharathi"
              class="w-[120px] h-[120px] object-cover rounded-full border-4 border-gray-100 shadow mx-auto mb-4">
-        <h3 class="text-lg font-semibold text-gray-800 mt-2">Bharathi</h3>
+        <h3 class="text-lg font-semibold text-gray-800 mt-2">Ms. Bharathi</h3>
         <p class="text-sm text-black">Chief Operating Officer, CODE</p>
         <p class="text-sm text-gray-500">IIT Madras</p>
         <a href="#" class="view-profile inline-flex items-center gap-1.5 mt-3 text-sm font-medium text-blue-600 no-underline hover:underline cursor-pointer" data-employee="bharathi">
@@ -183,14 +183,14 @@
              Cards 7 & 8 (last row) get col-start offsets to center them. -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-5 py-6 max-w-[1000px] mx-auto justify-items-center">
           {% set wmt_coords = [
-            {'key':'sameen','img':'sameen.jpg','name':'Prof. A Sameen','role':'Coordinator, Web-enabled PG in Aerospace Engineering','org':'IIT Madras'},
-            {'key':'sridharakumar','img':'sridharakumar.jpg','name':'Prof. Sridharakumar Narasimhan','role':'Coordinator, Web-enabled PG in AI & Industrial AI','org':'IIT Madras'},
+            {'key':'sameen','img':'sameen.jpg','name':'Prof. A Sameen','role':'Coordinator, Web-enabled PG program in Aerospace Engineering','org':'IIT Madras'},
+            {'key':'sridharakumar','img':'sridharakumar.jpg','name':'Prof. Sridharakumar Narasimhan','role':'Coordinator, Web-enabled PG program in AI & Industrial AI','org':'IIT Madras'},
             {'key':'chester','img':'chester.jpg','name':'Prof. Chester Rebeiro','role':'Coordinator, Web-enabled M.Tech in CSE','org':'IIT Madras'},
-            {'key':'krishnakannan','img':'krishnakannan.jpg','name':'Prof. Krishna Kannan','role':'Coordinator, Web-enabled PG in Mechanical Engineering','org':'IIT Madras'},
-            {'key':'anand','img':'anand.jpg','name':'Prof. Anand Krishnasamy','role':'Coordinator, Web-enabled PG in Mechanical Engineering','org':'IIT Madras'},
-            {'key':'janakiramanv','img':'janakiraman.jpg','name':'Prof. Janakiraman V.','role':'Coordinator, Web-enabled PG in Electrical Engineering','org':'IIT Madras'},
-            {'key':'shankarram','img':'shankarram.jpg','name':'Prof. C.S. Shankarram','role':'Coordinator, Web-enabled PG in E-Mobility','org':'IIT Madras'},
-            {'key':'rajagopalan','img':'rajagopalan.jpg','name':'Prof. Rajagopalan Srinivasan','role':'Coordinator, Web-enabled PG in Process Safety','org':'IIT Madras'}
+            {'key':'krishnakannan','img':'krishnakannan.jpg','name':'Prof. Krishna Kannan','role':'Coordinator, Web-enabled PG program in Mechanical Engineering','org':'IIT Madras'},
+            {'key':'anand','img':'anand.jpg','name':'Prof. Anand Krishnasamy','role':'Coordinator, Web-enabled PG program in Mechanical Engineering','org':'IIT Madras'},
+            {'key':'janakiramanv','img':'janakiraman.jpg','name':'Prof. Janakiraman V.','role':'Coordinator, Web-enabled PG program in Electrical Engineering','org':'IIT Madras'},
+            {'key':'shankarram','img':'shankarram.jpg','name':'Prof. C.S. Shankarram','role':'Coordinator, Web-enabled PG program in E-Mobility','org':'IIT Madras'},
+            {'key':'rajagopalan','img':'rajagopalan.jpg','name':'Prof. Rajagopalan Srinivasan','role':'Coordinator, Web-enabled PG program in Process Safety','org':'IIT Madras'}
           ] %}
           {% for c in wmt_coords %}
           <div class="bg-white rounded-2xl p-5 text-center border border-gray-200 shadow-md transition-all hover:-translate-y-2 hover:shadow-xl w-full max-w-[260px]
@@ -221,7 +221,7 @@
           <div class="flex justify-center mb-5">
             <div class="bg-white rounded-2xl p-6 text-center border border-gray-200 shadow-md transition-all hover:-translate-y-2 hover:shadow-xl w-full max-w-[260px]">
               <img src="{{ url_for('static', filename='images/bharathi.jpg') }}" alt="Bharathi" class="w-[100px] h-[100px] object-cover rounded-full border-4 border-gray-100 shadow mx-auto mb-3">
-              <h3 class="text-base font-semibold text-gray-800">Bharathi</h3>
+              <h3 class="text-base font-semibold text-gray-800">Ms. Bharathi</h3>
               <p class="text-sm text-black">Chief Operating Officer, CODE</p>
               <p class="text-sm text-gray-500">IIT Madras</p>
               <a href="#" class="view-profile inline-flex items-center gap-1.5 mt-2 text-sm font-medium text-blue-600 no-underline hover:underline" data-employee="bharathi">
@@ -264,7 +264,7 @@
           {'key':'thejesh','img':'thejesh.jpg','name':'Thejesh GN','role':'Technical Lead, CODE Tech'},
           {'key':'rishav','img':'rishav.jpg','name':'Rishav Thakker','role':'Technical Lead, CODE Tech'},
           {'key':'sasidharan','img':'sasidharan.jpg','name':'Sasidharan Velu','role':'Technical Lead, CODE Tech'},
-          {'key':'karuppasamy','img':'karuppasamy.jpeg','name':'Karuppasamy V','role':'Senior Software Developer, CODE Tech'},
+          {'key':'karuppasamy','img':'karuppasamy.png','name':'Karuppasamy V','role':'Senior Software Developer, CODE Tech'},
           {'key':'jayabala','img':'jayabala.jpg','name':'Jayabala Subramaniam','role':'Senior Manager, CSR'},
           {'key':'arun','img':'arun.jpg','name':'Arun Ramachandran','role':'Head, Marketing'},
           {'key':'anitha','img':'anitha.jpg','name':'M Anitha','role':'Senior Manager, Exam Delivery'},
@@ -925,9 +925,9 @@
       image: "{{ url_for('static', filename='images/boby.jpg') }}"
     },
     "bharathi": {
-      name: "Bharathi",
+      name: "Ms. Bharathi",
       role: "Director of Operations, CODE",
-      desc: "Bharathi is the driving force behind the operations of NPTEL and the BS Degree program. She has over 15 years of work experience, 13 of which have been with NPTEL and the BS program. She also has over 8 years of administrative experience in managing the IITM campus trust activities including IITM Campus Creche, the Waste Management Group within IITM, the Charities Trust, and volunteering at the Pediatric ward of the Cancer hospital. She heads all Operations of CODE, IIT Madras at present.",
+      desc: "Ms. Bharathi is the driving force behind the operations of NPTEL and the BS Degree program. She has over 15 years of work experience, 13 of which have been with NPTEL and the BS program. She also has over 8 years of administrative experience in managing the IITM campus trust activities including IITM Campus Creche, the Waste Management Group within IITM, the Charities Trust, and volunteering at the Pediatric ward of the Cancer hospital. She heads all Operations of CODE, IIT Madras at present.",
       image: "{{ url_for('static', filename='images/bharathi.jpg') }}"
     },
     "balaji": {
@@ -1098,7 +1098,7 @@
       name: "Karuppasamy V",
       role: "Tech Team Lead",
       desc: "Karuppasamy V is a Tech Team Lead at CODE, IIT Madras, with expertise in Python, PHP, backend development, database systems, and API integrations. With 11 years of experience in building scalable and secure web applications, he leads key initiatives in cloud integrations, data automation, system optimization, and application development. He is known for designing reliable, high-performance systems that support large-scale academic operations. His work focuses on innovation, workflow efficiency, and ensuring seamless technical performance across distributed environments.",
-      image: "{{ url_for('static', filename='images/karuppasamy.jpeg') }}"
+      image: "{{ url_for('static', filename='images/karuppasamy.png') }}"
     },
 
     "thejesh": {
@@ -1111,7 +1111,7 @@
     "sasidharan": {
       name: "Sasidharan",
       role: "POD Ops / Operations Team",
-      desc: "Sasidharan is part of the POD Operations team at CODE, IIT Madras. (Please provide details if you want a full refined profile similar to others.)",
+      desc: "Sasidharan Velu serves as the Technical Lead at CODE, IIT Madras, where he leads the design and scalability of key digital learning platforms across CODE programs. He mentors the software engineering team and has played a major role in strengthening self-paced learning systems, large-scale online examination platforms, and data-driven solutions that improve learner experience and operational efficiency. Through his leadership, he has helped build reliable and scalable technology systems that support thousands of learners across CODE’s digital education ecosystem.",
       image: "{{ url_for('static', filename='images/sasidharan.jpg') }}"
     },
 
@@ -1150,9 +1150,12 @@
 
     document.getElementById("modalBadgeName").innerText = data.name;
     document.getElementById("modalBadgeRole").innerText = data.role;
-
     const modal = document.getElementById("employeeModal");
     modal.classList.add("open");
+
+    setTimeout(() => {
+        document.querySelector(".profile-text").scrollTop = 0;
+    }, 0);
     modal.setAttribute("aria-hidden", "false");
 
     document.querySelector(".modal-close").focus();

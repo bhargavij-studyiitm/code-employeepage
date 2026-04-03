@@ -1022,6 +1022,10 @@ html {
   padding-top: 36px;          /* reserve vertical space so text starts below quote */
   position: relative;
   text-align: justify !important; /* keep your existing behavior */
+  flex: 1;
+  max-height: 320px;   /* adjust based on your modal */
+  overflow-y: auto;
+  padding-right: 10px; /* space for scrollbar */
 }
 
 /* Close button */
@@ -1077,7 +1081,7 @@ html {
 
 .quote-img {
   position: absolute;
-  top: 20px;
+  top: 10px;
   right: 60px;
 
   width: 40px !important;     /* tiny size */
@@ -1095,7 +1099,7 @@ html {
 .arrow-img {
   position: absolute;
   bottom: 10px;    /* adjust upward if needed */
-  left: 150px;      /* adjust inward from edge */
+  left: 120px;      /* adjust inward from edge */
   width: 40px  !important;    /* resize freely */
   height: auto;
 
